@@ -177,7 +177,7 @@
 </script>
 </head>
 <body>
-<main class="apostila" data-versao="2aiysid2e5j">
+<main class="apostila" data-versao="1ro1wn9qtm4">
 
 <!-- =============================== PÁGINA 1 =============================== -->
 <section class="pagina">
@@ -200,9 +200,9 @@
 
 <!-- =============================== PÁGINA 2 =============================== -->
 <section class="pagina">
-  <p class="fragment sem-recuo">Veja que \(\displaystyle (D+2)(D+3) = (D+2)D + (D+2)3 = D^2+2D + D3+6\)</p>
-  <p class="fragment"><span class="marca" data-tipo="desenho" data-tracos="linha vermelho 2: 628.4,-18.5 654.4,-18.5"></span>Qual a diferença entre \(D3\) e \(3D\)? Lembre que \(D\) é a operação de derivação. Multiplicar por 3 e depois derivar equivale a derivar e depois multiplicar por 3. Como 3 é constante, \(D3 = 3D\), logo,</p>
-  <div class="eq fragment"><span class="marca" data-tipo="desenho" data-tracos="linha vermelho 2: 282.2,28.5 308.2,28.5; linha vermelho 2: 477.9,28.5 504.1,28.5"></span><span class="marca" data-marca="h1" data-tipo="destaque" data-cor="amarelo"></span><span class="marca" data-marca="h2" data-tipo="destaque" data-cor="amarelo"></span>\[ D^2+2D + D3+6 = D^2+\mk{h1}{2D + 3D}+6 = D^2+\mk{h2}{5D}+6 \]</div>
+  <p class="fragment sem-recuo">Veja que \(\displaystyle (D+2)(D+3) = (D+2)D + (D+2)3 = D^2+2D + \mk{u1}{D3}+6\)</p>
+  <p class="fragment"><span class="marca" data-marca="u1" data-tipo="destaque" data-cor="vermelho"></span>Qual a diferença entre \(D3\) e \(3D\)? Lembre que \(D\) é a operação de derivação. Multiplicar por 3 e depois derivar equivale a derivar e depois multiplicar por 3. Como 3 é constante, \(D3 = 3D\), logo,</p>
+  <div class="eq fragment"><span class="marca" data-marca="u2" data-tipo="destaque" data-cor="vermelho"></span><span class="marca" data-marca="u3" data-tipo="destaque" data-cor="vermelho"></span><span class="marca" data-marca="h1" data-tipo="destaque" data-cor="amarelo"></span><span class="marca" data-marca="h2" data-tipo="destaque" data-cor="amarelo"></span>\[ D^2+2D + \mk{u2}{D3}+6 = D^2+\mk{h1}{2D + \mk{u3}{3D}}+6 = D^2+\mk{h2}{5D}+6 \]</div>
   <p class="fragment sem-recuo" data-junto="j5">E o mesmo ocorreria se multiplicarmos</p>
   <div class="eq passo" data-junto="j5">\(\displaystyle (D+3)(D+2) = (D+3)D + (D+3)2 = D^2+3D + \mk{h3}{D2}+6\)</div>
   <div class="eq passo fragment">\(\displaystyle \phantom{(D+3)(D+2)} = D^2+3D + \mk{h4}{2D}+6 = D^2+5D+6\)<span class="fragment"><span class="marca" data-marca="h3" data-tipo="destaque" data-cor="amarelo"></span><span class="marca" data-marca="h4" data-tipo="destaque" data-cor="amarelo"></span></span></div>
@@ -278,7 +278,7 @@
   <p class="fragment">A primeira função é uma solução conhecida associada ao fator \((D-1)\). Resta verificar que a segunda também é solução, e depois verificar se são L.I.</p>
   <p class="fragment sem-recuo" data-junto="j18">Aplicando na EDO a função \(x\ee^{x}\), temos</p>
   <div class="eq passo" data-junto="j18">\(\displaystyle (D-1)^2[x\ee^{x}]=(D-1)(D-1)[x\ee^{x}]=(D-1)\mk{dx}{(D[x\ee^{x}]-[x\ee^{x}])}\)</div>
-  <div class="eq passo fragment"><span class="marca" data-tipo="desenho" data-tracos="linha laranja 2: 295.8,27.2 385.5,27.2"></span><span class="marca" data-marca="dx" data-tipo="texto" data-cor="laranja" data-texto="$D[x\ee^{x}]= \ee^{x}+x\ee^{x}$"></span>\(\displaystyle \phantom{(D-1)^2[x\ee^{x}]}=(D-1)([\ee^{x}(1+x)]-[x\ee^{x}]) = (D-1)(\ee^{x}[1+x-x])\)</div>
+  <div class="eq passo fragment"><span class="marca" data-marca="d1" data-tipo="destaque" data-cor="laranja"></span><span class="marca" data-marca="dx" data-tipo="texto" data-cor="laranja" data-texto="$D[x\ee^{x}]= \ee^{x}+x\ee^{x}$"></span>\(\displaystyle \phantom{(D-1)^2[x\ee^{x}]}=(D-1)(\mk{d1}{[\ee^{x}(1+x)]}-[x\ee^{x}]) = (D-1)(\ee^{x}[1+x-x])\)</div>
   <div class="eq passo fragment" data-junto="j19">\(\displaystyle \phantom{(D-1)^2[x\ee^{x}]}= (D-1)\ee^{x} = 0\)</div>
   <p class="sem-recuo" data-junto="j19">Logo, \(x\ee^{x}\) é solução da EDO. Verificando o Wronskiano das duas funções,</p>
   <div class="eq fragment">\(\displaystyle W[\ee^{x}, x\ee^{x}] = \Det{\ee^{x} & x\ee^{x}\\ \ee^{x} & \ee^{x}(1+x)}\)<span class="fragment">\(\displaystyle {}= \ee^{2x}(1+x) - x\ee^{2x} = \ee^{2x}(1+x-x) = \ee^{2x}\)</span></div>
@@ -358,7 +358,7 @@
   <p class="fragment">Para EDOs de 2ª ordem, um problema de valor inicial exige uma informação adicional. Além do valor inicial de \(y\), precisamos também do valor inicial para \(y'\). Note que, na solução geral, agora temos duas constantes a determinar. Veja o exemplo a seguir.</p>
   <h3 class="fragment" data-junto="j33"><span class="rotulo">Exemplo 7:</span> Encontre a solução do problema de valor inicial</h3>
   <div class="eq" data-junto="j33">\[ y'' + 5 y' + 6 y = 0, \mt{onde} y(0)=2 \mt{e} y'(0)=3. \]</div>
-  <p class="fragment" data-junto="j34"><span class="cor-azul">É a mesma equação que resolvemos no exemplo anterior, cuja solução geral é</span></p>
+  <p class="fragment" data-junto="j34"><span class="cor-azul">É a mesma equação que resolvemos no Exemplo 4, cuja solução geral é</span></p>
   <div class="eq" data-junto="j34"><span class="eq-cor cor-azul">\[ y = c_1e^{-2x}+c_2e^{-3x}. \]</span></div>
   <p class="fragment"><span class="cor-azul">Resta determinar as constantes, dados os valores iniciais. Primeiro, para \(y(0)=2\), temos \(c_1+c_2 = 2\).</span><span class="fragment" data-junto="j35"><span class="cor-azul"> Para usar a segunda condição inicial, primeiro precisamos derivar a solução para obter \(y'\).</span></span></p>
   <div class="eq" data-junto="j35"><span class="eq-cor cor-azul">\[ y' = -2c_1e^{-2x}-3c_2e^{-3x} \]</span></div>
