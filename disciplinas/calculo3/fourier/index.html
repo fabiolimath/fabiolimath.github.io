@@ -279,15 +279,64 @@
 
 <!-- =============================== PÁGINA 6 =============================== -->
 <section class="pagina">
-  <!-- Para mudar as curvas, edite data-termos (valores de N) e data-cores. Cada curva é uma camada. -->
-  <svg class="grafico" viewBox="0 0 1000 400" data-strata-limpar="" data-fourier-quadrada="" data-termos="1,3,9,41" data-cores="#3333cc,#ff8000,#2a9d3a,#dd1111"></svg>
+  <div class="linha-objeto fragment"><div class="codigo"><template>
+<svg class="grafico" viewBox="0 0 1000 400"></svg>
+<script>
+  // Somas parciais da série de Fourier da onda quadrada (L = 1). Cada soma é uma camada:
+  // para mudar as curvas, edite termos (valores de N) e cores.
+  const termos = [1, 3, 9, 41], cores = ['#3333cc', '#ff8000', '#2a9d3a', '#dd1111'];
+  const svg = saida.querySelector('svg'), ns = 'http://www.w3.org/2000/svg';
+  const H = 400, x0 = 30, x1 = 970, yc = H / 2, esc = 140;
+  const X = u => x0 + (u + 2) / 4 * (x1 - x0), Y = v => yc - v * esc;   // u em [-2, 2]
+  const el = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  svg.append(el('line', { x1: x0, y1: yc, x2: x1, y2: yc, class: 'eixo' }));
+  svg.append(el('line', { x1: X(0), y1: 10, x2: X(0), y2: H - 10, class: 'eixo' }));
+  let d = '';
+  [[-2, -1, -1], [-1, 0, 1], [0, 1, -1], [1, 2, 1]].forEach(([a, b, s]) => { d += `M${X(a)},${Y(-s)} L${X(b)},${Y(-s)} `; });
+  svg.append(el('path', { d, class: 'alvo' }));
+  termos.forEach((N, k) => {
+    let p = '';
+    for (let i = 0; i <= 1200; i++) {
+      const u = -2 + 4 * i / 1200;
+      let s = 0;
+      for (let n = 1; n <= N; n += 2) s += Math.sin(n * Math.PI * u) / n;
+      p += (i ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(4 / Math.PI * s).toFixed(1);
+    }
+    const g = el('g', { class: 'fragment' });
+    g.append(el('path', { d: p, class: 'soma', stroke: cores[k] }));
+    const t = el('text', { x: x1 - 6, y: 26 + 28 * k, 'text-anchor': 'end', fill: cores[k], 'font-size': 24 });
+    t.textContent = 'N = ' + N;
+    g.append(t); svg.append(g);
+  });
+</script>
+</template></div></div>
   <p class="fragment">Por fim, observe que os coeficientes decaem como \(1/n\). Isso é típico de funções com saltos: a série precisa de muitos harmônicos altos para "construir" uma descontinuidade. Funções mais suaves têm coeficientes que decaem mais depressa, como veremos no próximo exemplo.</p>
   <h3 class="fragment"><span class="rotulo">Simetria de meia-onda.</span></h3>
   <p class="fragment">No Exemplo 1, só apareceram harmônicos ímpares. Isso se deve a uma terceira simetria, menos conhecida e muito útil. Dizemos que \(f(x)\) tem <span class="rotulo">simetria de meia onda</span> se</p>
   <div class="eq fragment">\[ f(x + L) = -f(x), \]</div>
   <p class="fragment sem-recuo">isto é, a segunda metade do período é a primeira "de cabeça para baixo". No gráfico abaixo, a curva tracejada é a primeira metade apenas deslocada de \(L\); a segunda metade de \(f(x)\) é essa cópia refletida no eixo \(x\).</p>
-  <!-- Gráfico da simetria de meia onda. Cada parte é uma camada. -->
-  <svg class="grafico" viewBox="0 0 1000 400" data-strata-limpar="" data-tipo="meia-onda"></svg>
+  <div class="linha-objeto fragment"><div class="codigo"><template>
+<svg class="grafico" viewBox="0 0 1000 400"></svg>
+<script>
+  // Simetria de meia onda: primeira metade, cópia deslocada de L e a segunda metade (cada uma é uma camada).
+  const u0 = -0.15, u1 = 2.15, v0 = -1.6, v1 = 1.6;
+  const svg = saida.querySelector('svg'), ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const txt = (x, y, t, cor, anc, g) => { const e = el('text', { x, y, 'font-size': 24, 'text-anchor': anc || 'middle', 'font-style': 'italic', style: 'fill: ' + cor }); e.textContent = t; (g || svg).append(e); };
+  const H = 400, x0 = 40, x1 = 960;
+  const X = u => x0 + (u - u0) / (u1 - u0) * (x1 - x0);
+  const Y = v => 20 + (v1 - v) / (v1 - v0) * (H - 60);
+  const curva = (f, a, b, at) => { let d = ''; for (let i = 0; i <= 600; i++) { const u = a + (b - a) * i / 600; d += (i ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(f(u)).toFixed(1); } return el('path', Object.assign({ d, fill: 'none', 'stroke-width': 3 }, at)); };
+  svg.append(el('line', { x1: x0, y1: Y(0), x2: x1, y2: Y(0), class: 'eixo' }));
+  const marca = (u, t, dx, anc) => { svg.append(el('line', { x1: X(u), y1: Y(0) - 6, x2: X(u), y2: Y(0) + 6, class: 'eixo' })); txt(X(u) + (dx || 0), Y(0) + 32, t, '#888', anc); };
+  const f = u => Math.sin(Math.PI * u) + 0.45 * Math.sin(3 * Math.PI * u + 0.9);
+  marca(0, '0'); marca(1, 'L', -18, 'end'); marca(2, '2L', 10, 'start');
+  svg.append(el('line', { x1: X(1), y1: 15, x2: X(1), y2: H - 15, stroke: '#bbb', 'stroke-dasharray': '6 6' }));
+  const g1 = el('g', { class: 'fragment' }); g1.append(curva(f, 0, 1, { stroke: '#3333cc' })); txt(X(0.5), Y(1.45), 'primeira metade', '#3333cc', 'middle', g1); svg.append(g1);
+  const g2 = el('g', { class: 'fragment' }); g2.append(curva(u => f(u - 1), 1, 2, { stroke: '#999', 'stroke-dasharray': '10 8' })); txt(X(1.5), Y(1.45), 'cópia deslocada de L', '#888', 'middle', g2); svg.append(g2);
+  const g3 = el('g', { class: 'fragment' }); g3.append(curva(f, 1, 2, { stroke: '#ff8000' })); txt(X(1.5), Y(-1.45), 'f(x + L) = −f(x)', '#ff8000', 'middle', g3); svg.append(g3);
+</script>
+</template></div></div>
   <div class="rodape">6</div>
 </section>
 
@@ -314,8 +363,27 @@
   <p class="fragment">Note que aqui também só aparecem harmônicos ímpares (fora o termo constante), mas \(|x|\) <span class="rotulo">não</span> tem simetria de meia onda: ela nunca é negativa e, por exemplo, \(f(L) = L\), enquanto \(-f(0) = 0\). Quem tem a simetria é a função sem o valor médio, \(g(x) = |x| - L/2\). De fato, para \(-L &lt; x &lt; 0\),</p>
   <div class="eq fragment">\[ g(x+L) = (x + L) - \tfrac{L}{2} = x + \tfrac{L}{2} = -\left(-x - \tfrac{L}{2}\right) = -g(x), \]</div>
   <p class="fragment sem-recuo">e para \(0 &lt; x &lt; L\) a conta é análoga. Como subtrair uma constante só altera \(a_0\), os harmônicos pares se anulam do mesmo jeito. De modo geral, \(f(x)\) tem só harmônicos ímpares (fora o termo constante) quando \(f(x) - a_0/2\) tem simetria de meia onda.</p>
-  <!-- Gráfico da onda triangular: |x|, seu valor médio e |x| - L/2. Cada parte é uma camada. -->
-  <svg class="grafico" viewBox="0 0 1000 400" data-strata-limpar="" data-tipo="triangular"></svg>
+  <div class="linha-objeto fragment"><div class="codigo"><template>
+<svg class="grafico" viewBox="0 0 1000 400"></svg>
+<script>
+  // Onda triangular: |x|, o valor médio L/2 e g(x) = |x| − L/2 (cada um é uma camada).
+  const u0 = -2, u1 = 2, v0 = -0.75, v1 = 1.25;
+  const svg = saida.querySelector('svg'), ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+  const txt = (x, y, t, cor, anc, g) => { const e = el('text', { x, y, 'font-size': 24, 'text-anchor': anc || 'middle', 'font-style': 'italic', style: 'fill: ' + cor }); e.textContent = t; (g || svg).append(e); };
+  const H = 400, x0 = 40, x1 = 960;
+  const X = u => x0 + (u - u0) / (u1 - u0) * (x1 - x0);
+  const Y = v => 20 + (v1 - v) / (v1 - v0) * (H - 60);
+  const curva = (f, a, b, at) => { let d = ''; for (let i = 0; i <= 600; i++) { const u = a + (b - a) * i / 600; d += (i ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(f(u)).toFixed(1); } return el('path', Object.assign({ d, fill: 'none', 'stroke-width': 3 }, at)); };
+  svg.append(el('line', { x1: x0, y1: Y(0), x2: x1, y2: Y(0), class: 'eixo' }));
+  const marca = (u, t, dx, anc) => { svg.append(el('line', { x1: X(u), y1: Y(0) - 6, x2: X(u), y2: Y(0) + 6, class: 'eixo' })); txt(X(u) + (dx || 0), Y(0) + 32, t, '#888', anc); };
+  const f = u => { const w = ((u + 1) % 2 + 2) % 2 - 1; return Math.abs(w); };
+  [[-2, '−2L'], [-1, '−L'], [0, '0'], [1, 'L'], [2, '2L']].forEach(([u, t]) => marca(u, t));
+  const g1 = el('g', { class: 'fragment' }); g1.append(curva(f, u0, u1, { style: 'stroke: var(--tinta)' })); txt(X(-1.5), Y(1.1), '|x|', 'var(--tinta)', 'middle', g1); svg.append(g1);
+  const g2 = el('g', { class: 'fragment' }); g2.append(el('line', { x1: x0, y1: Y(0.5), x2: x1, y2: Y(0.5), stroke: '#ff8000', 'stroke-width': 2, 'stroke-dasharray': '10 8' })); txt(x1, Y(0.5) - 10, 'média L/2', '#ff8000', 'end', g2); svg.append(g2);
+  const g3 = el('g', { class: 'fragment' }); g3.append(curva(u => f(u) - 0.5, u0, u1, { stroke: '#3333cc' })); txt(X(0.5), Y(-0.62), 'g(x) = |x| − L/2', '#3333cc', 'middle', g3); svg.append(g3);
+</script>
+</template></div></div>
   <p class="fragment">Mais uma observação interessante: derivando a série termo a termo,</p>
   <div class="eq fragment">\[ \frac{d}{dx}|x| = \frac{4L}{\pi^2}\sum_{n \mt{ ímpar}}\frac{1}{n^2}\cdot\frac{n\pi}{L}\sen\frac{n\pi x}{L} = \frac4\pi\sum_{n\mt{ ímpar}}\frac1n\sen\frac{n\pi x}{L}, \]</div>
   <p class="fragment sem-recuo">que é exatamente a onda quadrada do Exemplo 1! E de fato, a derivada de \(|x|\) é \(-1\) para \(x &lt; 0\) e \(1\) para \(x &gt; 0\). Essa relação entre suavidade e decaimento dos coeficientes é uma das ideias mais úteis da teoria.</p>
@@ -487,72 +555,4 @@
 </section>
 
 </main>
-<script>
-  // Gráficos desta apostila, desenhados a cada abertura (não precisa editar).
-  // Ao salvar, o Strata grava os <svg> vazios.
-  // ---------- gráfico das somas parciais (não precisa editar) ----------
-  function desenharQuadrada(svg) {
-    const termos = svg.dataset.termos.split(',').map(Number);
-    const cores = (svg.dataset.cores || '').split(',');
-    const W = 1000, H = 400, x0 = 30, x1 = 970, yc = H / 2, esc = 140;
-    const X = u => x0 + (u + 2) / 4 * (x1 - x0);       // u em [-2, 2] (L = 1)
-    const Y = v => yc - v * esc;
-    const ns = 'http://www.w3.org/2000/svg';
-    const el = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-    svg.append(el('line', {x1: x0, y1: yc, x2: x1, y2: yc, class: 'eixo'}));
-    svg.append(el('line', {x1: X(0), y1: 10, x2: X(0), y2: H - 10, class: 'eixo'}));
-    let d = '';
-    [[-2,-1,-1],[-1,0,1],[0,1,-1],[1,2,1]].forEach(([a,b,s]) => { d += `M${X(a)},${Y(-s)} L${X(b)},${Y(-s)} `; });
-    svg.append(el('path', {d, class: 'alvo'}));
-    termos.forEach((N, k) => {
-      let p = '';
-      for (let i = 0; i <= 1200; i++) {
-        const u = -2 + 4 * i / 1200;
-        let s = 0;
-        for (let n = 1; n <= N; n += 2) s += Math.sin(n * Math.PI * u) / n;
-        s *= 4 / Math.PI;
-        p += (i ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(s).toFixed(1);
-      }
-      const g = el('g', {class: 'fragment'});
-      g.append(el('path', {d: p, class: 'soma', stroke: cores[k] || '#3333cc'}));
-      const t = el('text', {x: x1 - 6, y: 26 + 28 * k, 'text-anchor': 'end', fill: cores[k] || '#3333cc', 'font-size': 24});
-      t.textContent = 'N = ' + N;
-      g.append(t);
-      svg.append(g);
-    });
-  }
-  document.querySelectorAll('svg[data-fourier-quadrada]').forEach(desenharQuadrada);
-
-  // ---------- gráficos da simetria de meia onda e da onda triangular (não precisa editar) ----------
-  function desenharCurvas(svg) {
-    const tipo = svg.dataset.tipo;
-    const ns = 'http://www.w3.org/2000/svg';
-    const el = (tag, at) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
-    const txt = (x, y, t, cor, anc, g) => { const e = el('text', {x, y, fill: cor, 'font-size': 24, 'text-anchor': anc || 'middle', 'font-style': 'italic'}); e.textContent = t; (g || svg).append(e); };
-    const H = 400, x0 = 40, x1 = 960;
-    let u0, u1, v0, v1;
-    if (tipo === 'meia-onda') { u0 = -0.15; u1 = 2.15; v0 = -1.6; v1 = 1.6; }
-    else { u0 = -2; u1 = 2; v0 = -0.75; v1 = 1.25; }
-    const X = u => x0 + (u - u0) / (u1 - u0) * (x1 - x0);
-    const Y = v => 20 + (v1 - v) / (v1 - v0) * (H - 60);
-    const curva = (f, a, b, at) => { let d = ''; for (let i = 0; i <= 600; i++) { const u = a + (b - a) * i / 600; d += (i ? 'L' : 'M') + X(u).toFixed(1) + ',' + Y(f(u)).toFixed(1); } return el('path', Object.assign({d, fill: 'none', 'stroke-width': 3}, at)); };
-    svg.append(el('line', {x1: x0, y1: Y(0), x2: x1, y2: Y(0), class: 'eixo'}));
-    const marca = (u, t, dx, anc) => { svg.append(el('line', {x1: X(u), y1: Y(0) - 6, x2: X(u), y2: Y(0) + 6, class: 'eixo'})); txt(X(u) + (dx || 0), Y(0) + 32, t, '#666', anc); };
-    if (tipo === 'meia-onda') {
-      const f = u => Math.sin(Math.PI * u) + 0.45 * Math.sin(3 * Math.PI * u + 0.9);
-      marca(0, '0'); marca(1, 'L', -18, 'end'); marca(2, '2L', 10, 'start');
-      svg.append(el('line', {x1: X(1), y1: 15, x2: X(1), y2: H - 15, stroke: '#bbb', 'stroke-dasharray': '6 6'}));
-      const g1 = el('g', {class: 'fragment'}); g1.append(curva(f, 0, 1, {stroke: '#3333cc'})); txt(X(0.5), Y(1.45), 'primeira metade', '#3333cc', 'middle', g1); svg.append(g1);
-      const g2 = el('g', {class: 'fragment'}); g2.append(curva(u => f(u - 1), 1, 2, {stroke: '#999', 'stroke-dasharray': '10 8'})); txt(X(1.5), Y(1.45), 'cópia deslocada de L', '#888', 'middle', g2); svg.append(g2);
-      const g3 = el('g', {class: 'fragment'}); g3.append(curva(f, 1, 2, {stroke: '#ff8000'})); txt(X(1.5), Y(-1.45), 'f(x + L) = −f(x)', '#ff8000', 'middle', g3); svg.append(g3);
-    } else {
-      const f = u => { const w = ((u + 1) % 2 + 2) % 2 - 1; return Math.abs(w); };
-      [[-2, '−2L'], [-1, '−L'], [0, '0'], [1, 'L'], [2, '2L']].forEach(([u, t]) => marca(u, t));
-      const g1 = el('g', {class: 'fragment'}); g1.append(curva(f, u0, u1, {stroke: '#111'})); txt(X(-1.5), Y(1.1), '|x|', '#111', 'middle', g1); svg.append(g1);
-      const g2 = el('g', {class: 'fragment'}); g2.append(el('line', {x1: x0, y1: Y(0.5), x2: x1, y2: Y(0.5), stroke: '#ff8000', 'stroke-width': 2, 'stroke-dasharray': '10 8'})); txt(x1, Y(0.5) - 10, 'média L/2', '#ff8000', 'end', g2); svg.append(g2);
-      const g3 = el('g', {class: 'fragment'}); g3.append(curva(u => f(u) - 0.5, u0, u1, {stroke: '#3333cc'})); txt(X(0.5), Y(-0.62), 'g(x) = |x| − L/2', '#3333cc', 'middle', g3); svg.append(g3);
-    }
-  }
-  document.querySelectorAll('svg[data-tipo]').forEach(desenharCurvas);
-</script>
 </body></html>
