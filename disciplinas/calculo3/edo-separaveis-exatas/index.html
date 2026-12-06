@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR" data-strata="leitor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equações Separáveis e Exatas</title>
+<!--
+  Apostila feita com o Strata.viz (github.com/fabiolimath/Strata.viz). As
+  convenções do HTML estão no README do Strata. As macros do Preambulo
+  (github.com/fabiolimath/Preambulo, fol-MathJax.sty) vão no bloco
+  text/x-tex-macros abaixo.
+-->
+<link rel="stylesheet" href="https://fabiolimath.github.io/strata/strata.css">
+<script src="https://fabiolimath.github.io/strata/strata.js"></script>
+<script type="text/x-tex-macros">
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%     Comandos para modo Matemático     %%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\mt}[1]{{\:\mbox{#1}}\:}	% Texto no modo math
+
+% \pm redefinido: "mais ou menos" em que o + não encosta no - (como no \pm
+% original): o - é a linha do \underline, um pouco abaixo do +, e o \vcenter
+% centraliza o conjunto na altura do + e do - à volta. Esta forma do \vcenter
+% é a do MathJax; o fol-LaTeX.sty a redefine para o LaTeX.
+% \Pm é sinônimo, para textos antigos.
+\renewcommand{\pm}{\mathbin{\vcenter{\mkern1mu\underline{\mkern-1mu+\mkern-1mu}\mkern1mu}}}
+\newcommand{\Pm}{\pm}
+
+%%%%%%% Forçar \displaystyle dentro do \frac
+ % By Mico at https://tex.stackexchange.com/questions/173899/fractions-with-large-elements
+\newcommand{\ddfrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}
+\newcommand{\ffrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}	% Igual ao \ddfrac
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%        Funções    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\md}[1]{\mathop{\overline{\!#1}\,}\nolimits}	% Média
+
+\newcommand{\sen}{\operatorname{sen}}		% Função Seno
+\newcommand{\tg}{\operatorname{tg}}			% Função Tangente
+\newcommand{\s}{\sen}						% Versão curta para seno
+\newcommand{\q}{\cos}						% Versão curta para cosseno
+\newcommand{\senh}{\operatorname{senh}}		% Função seno hiperbólico
+\newcommand{\cotg}{\operatorname{cotg}}		% Função cotangente
+\newcommand{\arctg}{\operatorname{arc\,tg}}	% Função arco tangente
+\newcommand{\arcsen}{\operatorname{arc\,sen}}	% Função arco seno
+
+\newcommand{\ee}{\operatorname{e}}		% Função exponencial
+\newcommand{\ii}{\mathbf{i}}			% Número imaginário, sem o itálico do modo math
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Setas %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\Lo}{\longrightarrow}		% Seta para direita longa (usado em def. funções)
+\newcommand{\sss}{\Leftrightarrow}		% Seta de se e somente se (ou equivalente)
+\newcommand{\SSS}{\Longleftrightarrow}	% Seta Longa de se e somente se (ou equivalente)
+\newcommand{\imp}{\ \Rightarrow\ \ }	% Seta de se ... então (ou implica em)
+\newcommand{\Imp}{\quad\Rightarrow\quad}	% Seta de Implicação com espaços
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% Conjuntos %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\vazio}{\varnothing}		% Conjunto Vazio (mais bacana e mais usual)
+\newcommand{\menosconj}{\smallsetminus}	% Menos para conjuntos (mais bacana)
+% \leq e \geq (e os sinônimos \le e \ge) redefinidos com o traço inclinado.
+% \Leq e \Geq são sinônimos, para textos antigos.
+\renewcommand{\leq}{\leqslant}			% Menor ou Igual (mais bacana)
+\renewcommand{\geq}{\geqslant}			% Maior ou Igual (mais bacana)
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\newcommand{\Leq}{\leq}
+\newcommand{\Geq}{\geq}
+
+\newcommand{\scC}{\mathscr{C}}	% script - C - Conjunto das Funções Contínuas
+\renewcommand{\L}{\mathcal{L}}	% Call   - L - Transformada de Laplace
+\newcommand{\bbC}{\mathbb{C}}	% Duplo  - C - Numeros Complexos
+\newcommand{\bbR}{\mathbb{R}}	% Duplo  - R - Numeros Reais
+\newcommand{\bbZ}{\mathbb{Z}}	% Duplo  - Z - Numeros Inteiros
+\newcommand{\bbN}{\mathbb{N}}	% Duplo  - N - Numeros Naturais
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%   Cores em modo matemático   %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Os nomes do xcolor e do CSS (usado pelo MathJax) nem sempre dão a mesma
+% cor. Estas definições repetem os valores do xcolor, para que o MathJax
+% mostre as mesmas cores do PDF (no LaTeX não mudam nada).
+\definecolor{brown}{rgb}{0.75,0.5,0.25}
+\definecolor{orange}{rgb}{1,0.5,0}
+\definecolor{purple}{rgb}{0.75,0,0.25}
+\definecolor{violet}{rgb}{0.5,0,0.5}
+\definecolor{lightgray}{rgb}{0.75,0.75,0.75}
+
+\newcommand{\red}[1]{{\textcolor{red}{#1}}}           % Vermelho
+\newcommand{\blue}[1]{{\textcolor{blue}{#1}}}         % Azul
+\newcommand{\cyan}[1]{{\textcolor{cyan}{#1}}}         % Azul claro
+\newcommand{\green}[1]{{\textcolor{teal}{#1}}}        % Verde azulado
+\newcommand{\olive}[1]{{\textcolor{olive}{#1}}}       % Verde escuro
+\newcommand{\orange}[1]{{\textcolor{orange}{#1}}}     % Laranja
+\newcommand{\magenta}[1]{{\textcolor{magenta}{#1}}}   % vermelho-rosado
+\newcommand{\brown}[1]{{\textcolor{brown}{#1}}}       % Marron
+\newcommand{\gray}[1]{{\textcolor{gray}{#1}}}         % Cinza
+\newcommand{\lgray}[1]{{\textcolor{lightgray}{#1}}}   % Cinza claro
+\newcommand{\purple}[1]{{\textcolor{purple}{#1}}}     % Roxo (parece vermelho escuro)
+\newcommand{\violet}[1]{{\textcolor{violet}{#1}}}     % Violeta (parece roxo)
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%             Cálculo         %%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\dd}[1]{\frac{d}{d #1}}					% Derivada escalar
+\newcommand{\pp}[1][x]{\frac{\partial}{\partial #1}}	% Derivada parcial (padrão: x)
+\newcommand{\Int}{\int\limits}						% Integral com Domínio escrito abaixo
+\newcommand{\II}{\iint\limits}						% Integral Dupla com Domínio escrito abaixo
+\newcommand{\III}{\iiint\limits}					% Integral Tripla com Domínio escrito abaixo
+
+% Seta vermelha cortando a expressão e apontando para o valor dela, por
+% padrão 0. Ex.: \zer{\cos(2\theta)}   \zer[1]{\frac{x^2}{x^2}}
+% A seta sobe da esquerda para a direita (é o \cancelto do pacote cancel).
+% As versões antigas, em TikZ (seta descendo, cor e tamanho opcionais), são
+% \Zer e \Zerup, no fol-LaTeX.sty.
+\newcommand{\zer}[2][0]{\textcolor{red}{\cancelto{\scriptstyle #1}{\textcolor{black}{#2}}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%     CÁLCULO VETORIAL    %%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Vetores Canônicos
+\newcommand{\ci}{\boldsymbol{\stackrel{\rightarrow}{i}}}
+\newcommand{\cj}{\boldsymbol{\stackrel{\rightarrow}{j}}}
+\newcommand{\ck}{\boldsymbol{\stackrel{\rightarrow}{k}}}
+
+\newcommand{\bbi}{\boldsymbol{\:i}}
+\newcommand{\bbj}{\boldsymbol{\:j}}
+\newcommand{\bbk}{\boldsymbol{\:k}}
+
+
+% Vetor por extenso. Ex.: \lv{1, 2, 3}
+\newcommand{\lv}[1]{\left\langle #1 \right\rangle}
+
+\newcommand{\vt}[1]{\stackrel{\rightarrow}{#1}}						% Vetor
+\newcommand{\Vt}[1]{\stackrel{\longrightarrow}{#1}}					% Vetor com seta maior, para segmentos.
+\newcommand{\rt}[2][r]{\vt{#1}\!\!\!_{(#2)}}				% Função vetorial. Ex.: \rt{t} = r(t), \rt[F]{t} = F(t)
+\newcommand{\esc}[2]{\vt{#1}\cdot\vt{#2}}							% Produto Interno ou Escalar
+\newcommand{\vet}[2]{\,\vt{#1} \!\!\times\! \vt{#2}}				% Produto Vetorial
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}						% Módulo do vetor
+\newcommand{\curl}[1]{\nabla \times \vt{#1}}						% Rotacional
+\newcommand{\dr}{\!\cdot \, d \! \stackrel{\rightarrow}{r}\,}		% Diferencial Vetorial de linha dr
+\newcommand{\dvt}[1]{\, \cdot \, \stackrel{}{d} \stackrel{\rightarrow}{#1}}	% Diferencial Vetorial personalizável
+\newcommand{\dS}{\cdot\stackrel{}{d} \stackrel{\rightarrow}{S}\,}	% Diferencial Vetorial de superfície dS
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%              Ambientes      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Bloco de equações com Chave à esquerda
+% Deve ser chamado dentro do modo matemático
+% Opção padrão: até 9 colunas alinhadas à esquerda
+\newenvironment{ea}[1][lllllllll]{\left\{\begin{array}{#1}}{\end{array}\right.}
+
+\newcommand{\Det}[1]{\left|\begin{array}{cccccccc} #1 \end{array}\right|}
+\newcommand{\Mat}[1]{\left(\begin{array}{cccccccc} #1 \end{array}\right)}
+\newcommand{\Sis}[1]{\left\{\begin{array}{rrrrrrr} #1 \end{array}\right.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+</script>
+</head>
+<body>
+<main class="apostila" data-versao="1g5cs6xud8y">
+
+<section class="pagina">
+  <h1 class="fragment" data-junto="j1">Equações Separáveis e Exatas</h1>
+  <h2 class="fragment" data-junto="j1">2.2 - Equações Separáveis</h2>
+  <p class="fragment" data-junto="j2">Uma equação diferencial é dita separável se ela pode ser escrita da forma:</p>
+  <div class="eq fragment" data-junto="j2">\[ p(y)y' = q(x). \]</div>
+  <p class="sem-recuo fragment" data-junto="j2">Se \(p(y)\) não é apenas uma constante, essa equação não é linear. Mas pode ser resolvida integrando ambos os lados.</p>
+  <div class="eq fragment">\[ \int p(y)y'\,dx = \int q(x)\,dx. \mt{Mas, se} \frac{dy}{dx}=y' \mt{, então} dy=y'dx. \]</div>
+  <p class="fragment" data-junto="j3">Logo,</p>
+  <div class="eq fragment" data-junto="j3">\[ \int p(y)\,dy = \int q(x)\,dx. \]</div>
+  <p class="fragment" data-junto="j4">Assim, sejam \(P(y)\) e \(Q(x)\), tais que \(P'(y)=p(y)\) e \(Q'(x)=q(x)\). Segue que</p>
+  <div class="eq fragment" data-junto="j4">\[ P(y) = Q(x) + c \]</div>
+  <p class="sem-recuo fragment" data-junto="j4">é uma solução implícita para a equação. Uma equação implícita é o comum para soluções de EDOs não lineares.</p>
+  <div class="linha-objeto fragment"><div class="ambiente" data-tipo="exemplo" id="ex:s2a7k" data-num="1"><p class="sem-recuo"><span class="rotulo amb-titulo">Exemplo 1:</span>&nbsp;Encontre a solução para a equação \(\displaystyle y' = \frac{x^2}{1-y^2}\).</p></div></div>
+  <p class="sem-recuo fragment"><span class="rotulo"><b>Resolução:</b></span><span class="cor-azul"> Note que podemos escrever a equação na forma <span class="eq-cor cor-azul">\((1-y^2)y'=x^2\)</span>.</span></p>
+  <p class="fragment" data-junto="j5"><span class="cor-azul">Assim, integrando dos dois lados, temos,</span></p>
+  <div class="eq fragment" data-junto="j5"><span class="cor-azul"><span class="eq-cor cor-azul">\[ \int (1-y^2)y'\,dx = \int (1-y^2)\,dy =\int x^2\,dx \]</span></span></div>
+  <div class="eq fragment" data-junto="j6"><span class="cor-azul"><span class="eq-cor cor-azul">\[ \Imp y-\frac{y^3}{3} = \frac{x^3}{3} + c \Imp 3y - y^3 = x^3 + c \]</span></span></div>
+  <p class="sem-recuo fragment" data-junto="j6"><span class="cor-azul">que é uma equação implícita que satisfaz a equação.</span><span class="fragment fim-exemplo">◼</span></p>
+  <div class="rodape">1</div>
+</section>
+
+<section class="pagina">
+  <div class="linha-objeto fragment"><div class="ambiente" data-tipo="exemplo" id="ex:s9d3m" data-num="2"><p class="sem-recuo"><span class="rotulo amb-titulo">Exemplo 2:</span>&nbsp;Resolva o problema de valor inicial \(\displaystyle y' = \frac{3x^2}{2y-2}, \mt{onde} y(0) = -1.\)</p></div></div>
+  <p class="sem-recuo fragment"><span class="rotulo"><b>Resolução:</b></span><span class="cor-azul"> Note que podemos escrever a equação na forma <span class="eq-cor cor-azul">\((2y-2)y'=3x^2\)</span>.</span></p>
+  <p class="fragment" data-junto="j7"><span class="cor-azul">Assim, integrando dos dois lados, temos,</span></p>
+  <div class="eq fragment" data-junto="j7"><span class="cor-azul"><span class="eq-cor cor-azul">\[ \int (2y-2)\,dy =\int 3x^2\,dx \Imp y^2-2y = x^3+c \]</span></span></div>
+  <p class="fragment" data-junto="j8"><span class="cor-azul">Agora, para determinar <span class="eq-cor cor-azul">\(c\)</span>, fazemos <span class="eq-cor cor-azul">\(y = -1\)</span> e <span class="eq-cor cor-azul">\(x = 0\)</span>:</span></p>
+  <div class="eq fragment" data-junto="j8"><span class="cor-azul"><span class="eq-cor cor-azul">\[ (-1)^2 -2(-1) = 0^3 + c \Imp 1+2 = c \Imp c=3 \]</span></span></div>
+  <p class="fragment" data-junto="j9"><span class="cor-azul">Logo, a solução é dada pela equação implícita, que pode ser explicitada:</span></p>
+  <div class="eq fragment" data-junto="j9"><span class="cor-azul"><span class="eq-cor cor-azul">\[ y^2-2y = x^3+3 \Imp (y-1)^2 = x^3 + 4 \Imp y-1 = \pm \sqrt{x^3+4} \]</span></span></div>
+  <div class="eq fragment"><span class="cor-azul"><span class="eq-cor cor-azul">\[ \Imp y = 1\pm \sqrt{x^3+4} \]</span></span><span class="fragment fim-exemplo">◼</span></div>
+  <p class="fragment">Neste caso, foi possível explicitar a solução, mas isso nem sempre é possível, ou viável. <span class="fragment">Além disso, mesmo se as integrais envolvidas na equação separável forem transcendentais, podemos escrever uma solução na forma integral, de forma similar ao que fizemos para as lineares.</span></p>
+  <p class="fragment">Para uma equação separável da forma \(p(y)y' = q(x)\), onde \(P(y)\) e \(Q(x)\) são antiderivadas de \(p(y)\) e \(q(x)\), ou seja, \(P'(y)=p(y)\) e \(Q'(x)= q(x)\), temos a solução implícita \(P(y) = Q(x) + c\). <span class="fragment">Para a condição inicial \(y(x_0)=y_0\), temos \(P(y_0) = Q(x_0) + c\). E subtraindo esta última equação da solução, temos</span></p>
+  <div class="eq fragment"><span class="marca" data-marca="k1" data-tipo="risca" data-cor="vermelho"></span><span class="marca" data-marca="k2" data-tipo="risca" data-cor="vermelho"></span>\[ \begin{array}{rl} & P(y) = Q(x) + \mk{k1}{c} \\ \red{(-1)} & P(y_0) = Q(x_0) + \mk{k2}{c} \\ \hline & P(y)-P(y_0) = Q(x) - Q(x_0) \end{array} \]</div>
+  <aside class="nota fragment" data-junto="j10">*: onde 't' é uma variável auxiliar qualquer</aside>
+  <div class="eq fragment" data-junto="j10">\[ \Imp P(t)\big|_{y_0}^y = Q(t)\big|_{x_0}^x\;{}^{\red{*}} \]</div>
+  <div class="eq fragment" data-junto="j11">\[ \int_{y_0}^y p(t)\,dt = \int_{x_0}^x q(t)\,dt \]</div>
+  <p class="sem-recuo fragment" data-junto="j11">que é uma forma integral, implícita, que pode ser usada para obter aproximações.</p>
+  <div class="rodape">2</div>
+</section>
+
+<section class="pagina">
+  <h2 class="fragment">2.6 - Equações Exatas</h2>
+  <p class="fragment">Seja uma curva implícita dada por \(F(x,y) = c\), supondo que 'y' é, implicitamente, <span class="fragment" data-junto="j14">uma função de 'x', podemos parametrizar essa curva por</span></p>
+  <div class="eq fragment" data-junto="j14">\[ \begin{ea} x = x\\ y = y_{(x)} \end{ea} \Imp \vt r_{(x, y)} = \lv{x, y_{(x)}} \]</div>
+  <p class="fragment" data-junto="j15">Usando a derivada para funções parametrizadas, e derivando a equação acima em relação a 'x', temos que</p>
+  <div class="eq fragment" data-junto="j15">\[ \pp F(x,y) = 0 \Imp \nabla F(x,y) \,\cdot\! \vt r_x = 0 \]</div>
+  <div class="eq fragment">\[ \Imp \lv{F_x, F_y} \cdot \pp\lv{x, y} = 0 \Imp F_x\cdot\pp x + F_y\cdot\pp y = 0 \]</div>
+  <div class="eq fragment"><span class="eq-num" id="eq:i5r2t" data-num="1">\[ \Imp F_x + F_y\cdot y' = 0 \]</span></div>
+  <p class="fragment">Ou seja, para uma EDO no formato acima, a equação original é uma solução implícita.</p>
+  <p class="fragment" data-junto="j16">A questão é saber quando, em uma EDO da forma</p>
+  <div class="eq fragment" data-junto="j16">\[ g_1(x,y)+g_2(x,y)\cdot y' = 0, \]</div>
+  <p class="sem-recuo fragment" data-junto="j16">podemos afirmar que existe \(F(x,y)\), tal que,</p>
+  <div class="eq fragment" data-junto="j16"><span class="eq-num" id="eq:n8w4y" data-num="2">\[ \begin{ea} F_x = g_1(x,y)\\ F_y = g_2(x,y) \end{ea} \]</span></div>
+  <p class="fragment" data-junto="j17">Para isso, lembremos que o Teorema de Fubini (Cálculo II) garante que a ordem das derivadas não altera o resultado:</p>
+  <div class="eq fragment" data-junto="j17">\[ F_{xy}(x,y) = F_{yx}(x,y). \]</div>
+  <p class="fragment" data-junto="j18">Assim, se</p>
+  <div class="eq fragment" data-junto="j18"><span class="eq-num" id="eq:u3h6v" data-num="3">\[ \begin{ea} F_x = g_1(x,y)\\ F_y = g_2(x,y) \end{ea} \mt{, então} F_{xy}= F_{yx} \Imp \pp[y]{g_1} = \pp{g_2} \]</span></div>
+  <p class="fragment">De fato, para uma EDO na forma \(g_1(x,y)+g_2(x,y)\cdot y' = 0\), sempre que \(\displaystyle \pp[y]{g_1} = \pp{g_2}\), então existe \(F(x,y)\), tal que, \(\displaystyle \begin{ea} F_x = g_1(x,y)\\ F_y = g_2(x,y) \end{ea}\). E uma solução da equação é \(F(x,y) = c\).</p>
+  <div class="rodape">3</div>
+</section>
+
+<section class="pagina">
+  <p class="fragment">Essas são as chamadas Equações Exatas, pois são (exatamente) o resultado de uma derivada. Vou omitir essa demonstração, mas a recíproca é obviamente verdadeira, da construção acima.</p>
+  <p class="fragment">Mas, se tal função acima existe, como encontrá-la? Fazemos isso resolvendo o sistema de equações diferenciais parciais acima. Vejamos um exemplo...</p>
+  <div class="linha-objeto fragment"><div class="ambiente" data-tipo="exemplo" id="ex:x4f8p" data-num="3"><p class="sem-recuo"><span class="rotulo amb-titulo">Exemplo 3:</span>&nbsp;Resolva a equação diferencial \(2 x + y^{2} + 2 x y y' = 0\).</p></div></div>
+  <p class="sem-recuo fragment" data-junto="j20"><span class="rotulo"><b>Resolução:</b></span><span class="cor-azul"> Para verificar se é uma equação exata, precisamos verificar se</span></p>
+  <div class="eq alinha-centro fragment" data-junto="j20"><span class="cor-azul"><span class="eq-cor cor-azul">\(\displaystyle \pp[y](2x+y^2) = \pp(2xy)\)</span></span><span class="fragment" data-junto="j21"><span class="cor-azul"><span class="eq-cor cor-azul">\(\displaystyle \Imp 2y=2y\)</span></span></span></div>
+  <p class="alinha-dir fragment" data-junto="j21"><span class="cor-azul">Que, de fato, se verifica!</span></p>
+  <p class="fragment"><span class="cor-azul">Logo, existe <span class="eq-cor cor-azul">\(F(x,y)\)</span>, tal que, <span class="eq-cor cor-azul">\(\displaystyle \begin{ea} F_x = 2x+y^2\\ F_y = 2xy \end{ea}\)</span>. Resta agora encontrar tal função.</span></p>
+  <p class="fragment" data-junto="j22"><span class="cor-azul">Podemos obter <span class="eq-cor cor-azul">\(F(x,y)\)</span> "desfazendo" uma das derivadas parciais do sistema acima. Mas, além disso, será necessário resolver um detalhe. Veja, integrando a 1ª, temos</span></p>
+  <div class="eq fragment" data-junto="j22"><span class="cor-azul"><span class="eq-cor cor-azul">\[ \int F_x \,dx = \int (2x+y^2)\,dx \Imp F^* = x^2 + xy^2 +c(y) \]</span></span></div>
+  <p class="fragment" data-junto="j22"><span class="cor-azul">A função encontrada foi marcada com um * pois ainda está incompleta. Quando integramos em relação a 'x', tratamos 'y' como constante. Assim, a constante de integração que surge é, potencialmente, uma função de 'y'. Veja que, se derivar o resultado acima em relação a 'x', retorna à equação original.</span></p>
+  <p class="fragment" data-junto="j22"><span class="cor-azul">Para completar a função desejada, devemos derivar a função incompleta acima e comparar com sua outra derivada parcial, que já sabemos. Ou seja,</span></p>
+  <div class="eq alinha-centro fragment" data-junto="j22"><span class="cor-azul"><span class="eq-cor cor-azul">\(\displaystyle F_y = F_y^*\)</span></span><span class="fragment"><span class="cor-azul"><span class="eq-cor cor-azul">\(\displaystyle \imp 2xy = 2xy + c'(y)\)</span></span></span><span class="fragment" data-junto="j23"><span class="cor-azul"><span class="eq-cor cor-azul">\(\displaystyle \imp c'(y) = 0 \imp c(y) = c\)</span></span></span></div>
+  <p class="fragment" data-junto="j23"><span class="cor-azul">Ou seja, <span class="eq-cor cor-azul">\(c(y)\)</span> é apenas uma constante. Portanto, finalmente, temos que</span></p>
+  <div class="eq fragment" data-junto="j23"><span class="cor-azul"><span class="eq-cor cor-azul">\[ F(x,y) = x^2 + xy^2 +c \]</span></span></div>
+  <p class="fragment" data-junto="j23"><span class="cor-azul">Assim, a solução para 'y' é dada, implicitamente, por</span></p>
+  <div class="eq fragment" data-junto="j23"><span class="cor-azul"><span class="eq-cor cor-azul">\[ x^2 + xy^2 +c = 0 \mt{, ou } \:x^2 + xy^2 = c \]</span></span><span class="fragment fim-exemplo">◼</span></div>
+  <div class="rodape">4</div>
+</section>
+
+</main>
+</body></html>
