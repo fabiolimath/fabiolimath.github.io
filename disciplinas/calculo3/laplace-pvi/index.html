@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR" data-strata="leitor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solução de Problemas de Valor Inicial</title>
+<!--
+  Apostila feita com o Strata.viz (github.com/fabiolimath/Strata.viz). As
+  convenções do HTML estão no README do Strata. As macros do Preambulo
+  (github.com/fabiolimath/Preambulo, fol-MathJax.sty) vão no bloco
+  text/x-tex-macros abaixo.
+-->
+<link rel="stylesheet" href="https://fabiolimath.github.io/strata/strata.css">
+<script src="https://fabiolimath.github.io/strata/strata.js"></script>
+<script type="text/x-tex-macros">
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%     Comandos para modo Matemático     %%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\mt}[1]{{\:\mbox{#1}}\:}	% Texto no modo math
+
+% \pm redefinido: "mais ou menos" em que o + não encosta no - (como no \pm
+% original): o - é a linha do \underline, um pouco abaixo do +, e o \vcenter
+% centraliza o conjunto na altura do + e do - à volta. Esta forma do \vcenter
+% é a do MathJax; o fol-LaTeX.sty a redefine para o LaTeX.
+% \Pm é sinônimo, para textos antigos.
+\renewcommand{\pm}{\mathbin{\vcenter{\mkern1mu\underline{\mkern-1mu+\mkern-1mu}\mkern1mu}}}
+\newcommand{\Pm}{\pm}
+
+%%%%%%% Forçar \displaystyle dentro do \frac
+ % By Mico at https://tex.stackexchange.com/questions/173899/fractions-with-large-elements
+\newcommand{\ddfrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}
+\newcommand{\ffrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}	% Igual ao \ddfrac
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%        Funções    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\md}[1]{\mathop{\overline{\!#1}\,}\nolimits}	% Média
+
+\newcommand{\sen}{\operatorname{sen}}		% Função Seno
+\newcommand{\tg}{\operatorname{tg}}			% Função Tangente
+\newcommand{\s}{\sen}						% Versão curta para seno
+\newcommand{\q}{\cos}						% Versão curta para cosseno
+\newcommand{\senh}{\operatorname{senh}}		% Função seno hiperbólico
+\newcommand{\cotg}{\operatorname{cotg}}		% Função cotangente
+\newcommand{\arctg}{\operatorname{arc\,tg}}	% Função arco tangente
+\newcommand{\arcsen}{\operatorname{arc\,sen}}	% Função arco seno
+
+\newcommand{\ee}{\operatorname{e}}		% Função exponencial
+\newcommand{\ii}{\mathbf{i}}			% Número imaginário, sem o itálico do modo math
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Setas %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\Lo}{\longrightarrow}		% Seta para direita longa (usado em def. funções)
+\newcommand{\sss}{\Leftrightarrow}		% Seta de se e somente se (ou equivalente)
+\newcommand{\SSS}{\Longleftrightarrow}	% Seta Longa de se e somente se (ou equivalente)
+\newcommand{\imp}{\ \Rightarrow\ \ }	% Seta de se ... então (ou implica em)
+\newcommand{\Imp}{\quad\Rightarrow\quad}	% Seta de Implicação com espaços
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% Conjuntos %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\vazio}{\varnothing}		% Conjunto Vazio (mais bacana e mais usual)
+\newcommand{\menosconj}{\smallsetminus}	% Menos para conjuntos (mais bacana)
+% \leq e \geq (e os sinônimos \le e \ge) redefinidos com o traço inclinado.
+% \Leq e \Geq são sinônimos, para textos antigos.
+\renewcommand{\leq}{\leqslant}			% Menor ou Igual (mais bacana)
+\renewcommand{\geq}{\geqslant}			% Maior ou Igual (mais bacana)
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\newcommand{\Leq}{\leq}
+\newcommand{\Geq}{\geq}
+
+\newcommand{\scC}{\mathscr{C}}	% script - C - Conjunto das Funções Contínuas
+\renewcommand{\L}{\mathcal{L}}	% Call   - L - Transformada de Laplace
+\newcommand{\bbC}{\mathbb{C}}	% Duplo  - C - Numeros Complexos
+\newcommand{\bbR}{\mathbb{R}}	% Duplo  - R - Numeros Reais
+\newcommand{\bbZ}{\mathbb{Z}}	% Duplo  - Z - Numeros Inteiros
+\newcommand{\bbN}{\mathbb{N}}	% Duplo  - N - Numeros Naturais
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%   Cores em modo matemático   %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Os nomes do xcolor e do CSS (usado pelo MathJax) nem sempre dão a mesma
+% cor. Estas definições repetem os valores do xcolor, para que o MathJax
+% mostre as mesmas cores do PDF (no LaTeX não mudam nada).
+\definecolor{brown}{rgb}{0.75,0.5,0.25}
+\definecolor{orange}{rgb}{1,0.5,0}
+\definecolor{purple}{rgb}{0.75,0,0.25}
+\definecolor{violet}{rgb}{0.5,0,0.5}
+\definecolor{lightgray}{rgb}{0.75,0.75,0.75}
+
+\newcommand{\red}[1]{{\textcolor{red}{#1}}}           % Vermelho
+\newcommand{\blue}[1]{{\textcolor{blue}{#1}}}         % Azul
+\newcommand{\cyan}[1]{{\textcolor{cyan}{#1}}}         % Azul claro
+\newcommand{\green}[1]{{\textcolor{teal}{#1}}}        % Verde azulado
+\newcommand{\olive}[1]{{\textcolor{olive}{#1}}}       % Verde escuro
+\newcommand{\orange}[1]{{\textcolor{orange}{#1}}}     % Laranja
+\newcommand{\magenta}[1]{{\textcolor{magenta}{#1}}}   % vermelho-rosado
+\newcommand{\brown}[1]{{\textcolor{brown}{#1}}}       % Marron
+\newcommand{\gray}[1]{{\textcolor{gray}{#1}}}         % Cinza
+\newcommand{\lgray}[1]{{\textcolor{lightgray}{#1}}}   % Cinza claro
+\newcommand{\purple}[1]{{\textcolor{purple}{#1}}}     % Roxo (parece vermelho escuro)
+\newcommand{\violet}[1]{{\textcolor{violet}{#1}}}     % Violeta (parece roxo)
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%             Cálculo         %%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\dd}[1]{\frac{d}{d #1}}					% Derivada escalar
+\newcommand{\pp}[1][x]{\frac{\partial}{\partial #1}}	% Derivada parcial (padrão: x)
+\newcommand{\Int}{\int\limits}						% Integral com Domínio escrito abaixo
+\newcommand{\II}{\iint\limits}						% Integral Dupla com Domínio escrito abaixo
+\newcommand{\III}{\iiint\limits}					% Integral Tripla com Domínio escrito abaixo
+
+% Seta vermelha cortando a expressão e apontando para o valor dela, por
+% padrão 0. Ex.: \zer{\cos(2\theta)}   \zer[1]{\frac{x^2}{x^2}}
+% A seta sobe da esquerda para a direita (é o \cancelto do pacote cancel).
+% As versões antigas, em TikZ (seta descendo, cor e tamanho opcionais), são
+% \Zer e \Zerup, no fol-LaTeX.sty.
+\newcommand{\zer}[2][0]{\textcolor{red}{\cancelto{\scriptstyle #1}{\textcolor{black}{#2}}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%     CÁLCULO VETORIAL    %%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Vetores Canônicos
+\newcommand{\ci}{\boldsymbol{\stackrel{\rightarrow}{i}}}
+\newcommand{\cj}{\boldsymbol{\stackrel{\rightarrow}{j}}}
+\newcommand{\ck}{\boldsymbol{\stackrel{\rightarrow}{k}}}
+
+\newcommand{\bbi}{\boldsymbol{\:i}}
+\newcommand{\bbj}{\boldsymbol{\:j}}
+\newcommand{\bbk}{\boldsymbol{\:k}}
+
+
+% Vetor por extenso. Ex.: \lv{1, 2, 3}
+\newcommand{\lv}[1]{\left\langle #1 \right\rangle}
+
+\newcommand{\vt}[1]{\stackrel{\rightarrow}{#1}}						% Vetor
+\newcommand{\Vt}[1]{\stackrel{\longrightarrow}{#1}}					% Vetor com seta maior, para segmentos.
+\newcommand{\rt}[2][r]{\vt{#1}\!\!\!_{(#2)}}				% Função vetorial. Ex.: \rt{t} = r(t), \rt[F]{t} = F(t)
+\newcommand{\esc}[2]{\vt{#1}\cdot\vt{#2}}							% Produto Interno ou Escalar
+\newcommand{\vet}[2]{\,\vt{#1} \!\!\times\! \vt{#2}}				% Produto Vetorial
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}						% Módulo do vetor
+\newcommand{\curl}[1]{\nabla \times \vt{#1}}						% Rotacional
+\newcommand{\dr}{\!\cdot \, d \! \stackrel{\rightarrow}{r}\,}		% Diferencial Vetorial de linha dr
+\newcommand{\dvt}[1]{\, \cdot \, \stackrel{}{d} \stackrel{\rightarrow}{#1}}	% Diferencial Vetorial personalizável
+\newcommand{\dS}{\cdot\stackrel{}{d} \stackrel{\rightarrow}{S}\,}	% Diferencial Vetorial de superfície dS
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%              Ambientes      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Bloco de equações com Chave à esquerda
+% Deve ser chamado dentro do modo matemático
+% Opção padrão: até 9 colunas alinhadas à esquerda
+\newenvironment{ea}[1][lllllllll]{\left\{\begin{array}{#1}}{\end{array}\right.}
+
+\newcommand{\Det}[1]{\left|\begin{array}{cccccccc} #1 \end{array}\right|}
+\newcommand{\Mat}[1]{\left(\begin{array}{cccccccc} #1 \end{array}\right)}
+\newcommand{\Sis}[1]{\left\{\begin{array}{rrrrrrr} #1 \end{array}\right.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+</script>
+</head>
+<body>
+<main class="apostila" data-versao="17n5kj5oam">
+
+<section class="pagina">
+  <h1 class="fragment" data-junto="j1">Transformada de Laplace</h1>
+  <h2 class="fragment" data-junto="j1">6.2 - Solução de Problemas de Valor Inicial</h2>
+  <p class="fragment">Nesta seção, vamos mostrar como a transformada de Laplace pode ser usada para resolver problemas de valor inicial para equações diferenciais lineares com coeficientes constantes. A utilidade da transformada de Laplace neste contexto reside no fato de que a transformada de \(f'\) está relacionada de maneira simples com a transformada de \(f\). Esta relação está explicitada no teorema a seguir.</p>
+  <div class="linha-objeto fragment"><div class="ambiente" data-tipo="teorema" id="teo:t7q2m" data-num="1"><p class="sem-recuo"><span class="rotulo amb-titulo">Teorema 1:</span>&nbsp;Se \(f'\) é seccionalmente contínua e \(f\) é contínua e de ordem exponencial, então \(\L\{f'(t)\}\) existe e</p><div class="eq">\[ \L\{f'(t)\} = s\L\{f(t)\} - f(0). \]</div></div></div>
+  <p class="fragment" data-junto="j2">Se \(f''\) e \(f'\) satisfizerem as mesmas condições impostas sobre \(f'\) e \(f\) no <a class="ref" href="#teo:t7q2m">Teorema 1</a>, então a transformada de Laplace de \(f''\) também existirá e será dada por</p>
+  <div class="eq passo fragment" data-junto="j2">\(\displaystyle \L\{f''(t)\} = s\L\{f'(t)\} - f'(0)\)</div>
+  <div class="eq passo fragment">\(\displaystyle \hphantom{\L\{f''(t)\}} = s\big(s\L\{f(t)\} - f(0)\big) - f'(0)\)</div>
+  <div class="eq passo fragment">\(\displaystyle \hphantom{\L\{f''(t)\}} = s^2\L\{f(t)\} - sf(0) - f'(0).\)</div>
+  <p class="fragment" data-junto="j3">De fato, desde que a função \(f\) e suas derivadas satisfaçam condições adequadas, pode-se obter uma expressão para a transformada da \(n\)-ésima derivada \(f^{(n)}\) por meio de \(n\) aplicações sucessivas desse teorema. O resultado é dado a seguir:</p>
+  <div class="linha-objeto fragment" data-junto="j3"><div class="ambiente" data-tipo="teorema" id="teo:c4n8x" data-num="2"><p class="sem-recuo"><span class="rotulo amb-titulo">Teorema 2:</span>&nbsp;</p><div class="eq">\[ \L\{f^{(n)}(t)\} = s^n\L\{f(t)\} - s^{n-1}f(0) - \cdots - sf^{(n-2)}(0) - f^{(n-1)}(0). \]</div></div></div>
+  <p class="fragment">Vamos mostrar, agora, como a transformada de Laplace pode ser usada para resolver problemas de valor inicial. Sua utilidade maior é em problemas envolvendo equações diferenciais não homogêneas, como mostraremos em seções mais adiante neste capítulo. Entretanto, vamos começar olhando algumas equações homogêneas, que são um pouco mais simples.</p>
+  <div class="rodape">1</div>
+</section>
+
+<section class="pagina">
+  <div class="linha-objeto fragment"><div class="ambiente" data-tipo="exemplo" id="ex:b5w1k" data-num="1"><p class="sem-recuo"><span class="rotulo amb-titulo">Exemplo 1:</span>&nbsp;Encontre a solução da equação diferencial \(y''-y'-2y=0\) que satisfaz as condições iniciais \(y(0)=1\) e \(y'(0)=0\).</p></div></div>
+  <p class="sem-recuo fragment" data-junto="j4"><span class="rotulo"><b>Resolução:</b></span> <span class="cor-azul">Este problema pode ser resolvido facilmente pelos métodos do Capítulo 3. Sua solução geral é</span></p>
+  <div class="eq fragment" data-junto="j4"><span class="eq-cor cor-azul">\[ y = c_1e^{-t} + c_2e^{2t}. \]</span></div>
+  <p class="fragment" data-junto="j5"><span class="cor-azul">Aplicando as condições iniciais, temos que a solução é</span></p>
+  <div class="eq fragment" data-junto="j5"><span class="eq-cor cor-azul">\[ y = \phi(t) = \frac{2}{3}e^{-t} + \frac{1}{3}e^{2t}. \]</span></div>
+  <p class="fragment" data-junto="j6"><span class="cor-azul">Vamos agora resolver o mesmo problema usando a transformada de Laplace. Para isso, precisamos supor que o problema tem uma solução tal que as duas primeiras derivadas satisfazem as condições do <a class="ref" href="#teo:c4n8x">Teorema 2</a>. Então, calculando a transformada de Laplace da equação diferencial original, obtemos</span></p>
+  <div class="eq fragment" data-junto="j6"><span class="eq-cor cor-azul"><span class="eq-num" id="eq:r9k3d" data-num="1">\[ \L\{y''-y'-2y\} = \L\{y''\} - \L\{y'\} - 2\L\{y\} = 0, \]</span></span></div>
+  <p class="sem-recuo fragment" data-junto="j7"><span class="cor-azul">em que usamos a linearidade da transformada para escrever a transformada de uma soma como a soma das transformadas separadas. Usando o <a class="ref" href="#teo:c4n8x">Teorema 2</a> para expressar <span class="eq-cor cor-azul">\(\L\{y''\}\)</span> e <span class="eq-cor cor-azul">\(\L\{y'\}\)</span> em função de <span class="eq-cor cor-azul">\(\L\{y\}\)</span>, vemos que a Eq. <a class="ref" href="#eq:r9k3d">(1)</a> fica</span></p>
+  <div class="eq fragment" data-junto="j7"><span class="eq-cor cor-azul">\[ s^2\L\{y\} - sy(0) - y'(0) - \big(s\L\{y\} - y(0)\big) - 2\L\{y\} = 0, \]</span></div>
+  <p class="sem-recuo fragment" data-junto="j8"><span class="cor-azul">ou, fazendo <span class="eq-cor cor-azul">\(Y(s) = \L\{y(t)\}\)</span>,</span></p>
+  <div class="eq fragment" data-junto="j8"><span class="eq-cor cor-azul">\[ \left(s^2-s-2\right)Y(s) + (1-s)\,y(0) - y'(0) = 0. \]</span></div>
+  <p class="fragment" data-junto="j9"><span class="cor-azul">Substituindo os valores de <span class="eq-cor cor-azul">\(y(0)\)</span> e <span class="eq-cor cor-azul">\(y'(0)\)</span> dados pelas condições iniciais e depois resolvendo para <span class="eq-cor cor-azul">\(Y(s)\)</span>, obtemos</span></p>
+  <div class="eq fragment" data-junto="j9"><span class="eq-cor cor-azul">\[ Y(s) = \frac{s-1}{s^2-s-2} = \frac{s-1}{(s-2)(s+1)}. \]</span></div>
+  <div class="rodape">2</div>
+</section>
+
+<section class="pagina">
+  <p class="fragment"><span class="cor-azul">Obtivemos, assim, uma expressão para a transformada de Laplace <span class="eq-cor cor-azul">\(Y(s)\)</span> da solução <span class="eq-cor cor-azul">\(y(t)\)</span> do problema de valor inicial dado. Para determinar a solução <span class="eq-cor cor-azul">\(y(t)\)</span>, precisamos encontrar a função cuja transformada de Laplace é <span class="eq-cor cor-azul">\(Y(s)\)</span>.</span></p>
+  <p class="fragment" data-junto="j10"><span class="cor-azul">Isso pode ser feito mais facilmente expandindo-se a expressão de <span class="eq-cor cor-azul">\(Y(s)\)</span> em frações parciais. Escrevemos, então,</span></p>
+  <div class="eq fragment" data-junto="j10"><span class="eq-cor cor-azul">\[ Y(s) = \frac{s-1}{(s-2)(s+1)} = \frac{a}{s-2} + \frac{b}{s+1}. \]</span></div>
+  <p class="fragment" data-junto="j11"><span class="cor-azul">Desenvolvendo, obtemos que <span class="eq-cor cor-azul">\(a = 1/3\)</span> e que <span class="eq-cor cor-azul">\(b = 2/3\)</span>. Logo,</span></p>
+  <div class="eq fragment" data-junto="j11"><span class="eq-cor cor-azul">\[ Y(s) = \frac{1/3}{s-2} + \frac{2/3}{s+1}. \]</span></div>
+  <p class="fragment"><span class="cor-azul">Agora, devemos nos recordar que <span class="eq-cor cor-azul">\(\L\{e^{at}\} = \frac{1}{s-a}\)</span>, portanto</span></p>
+  <div class="eq fragment" data-junto="j12"><span class="eq-cor cor-azul">\[ y(t) = \frac{1}{3}e^{2t} + \frac{2}{3}e^{-t}. \]</span></div>
+  <p class="fragment" data-junto="j12"><span class="cor-azul">Note que esta é a mesma solução que obtivemos antes.</span><span class="fragment fim-exemplo">◼</span></p>
+  <p class="fragment">Mesmo nesse estágio inicial de nossa discussão, podemos apontar algumas das características essenciais do método da transformada de Laplace. Em primeiro lugar, a transformada \(Y(s)\) da função desconhecida \(y(t)\) é encontrada resolvendo-se uma equação algébrica em vez de uma equação diferencial. Essa é a chave da utilidade da transformada de Laplace para resolver equações diferenciais ordinárias lineares com coeficientes constantes. <span class="fragment">Além disso, nada até aqui dependeu de a equação ser homogênea, ou seja, as equações não homogêneas são tratadas exatamente da mesma maneira que as homogêneas; não é necessário resolver primeiro a equação homogênea associada. Finalmente, o método pode ser aplicado da mesma maneira para equações de ordem maior.</span></p>
+  <div class="rodape">3</div>
+</section>
+
+<section class="pagina">
+  <p class="fragment" data-junto="j14">A dificuldade maior que ocorre quando se resolve um problema de valor inicial pela técnica da transformada está na determinação da função \(y(t)\) correspondente à transformada \(Y(s)\); \(y(t)\) é chamada transformada de Laplace inversa de \(Y(s)\).</p>
+  <div class="eq fragment" data-junto="j14">\[ y(t) = \L^{-1}\{Y(s)\} \]</div>
+  <p class="fragment" data-junto="j15">Então, existe, essencialmente, uma bijeção entre as funções e suas transformadas de Laplace. Este fato sugere a compilação de uma tabela:</p>
+  <div class="linha-objeto fragment" data-junto="j15"><table class="tabela">
+    <tbody><tr><th>\(f(t) = \L^{-1}\{F(s)\}\)</th><th>\(F(s) = \L\{f(t)\}\)</th></tr>
+    <tr><td class="alinha-esq">1.&nbsp;\(\displaystyle 1\)</td><td>\(\displaystyle \frac{1}{s}, \quad s&gt;0\)</td></tr>
+    <tr><td class="alinha-esq">2.&nbsp;\(\displaystyle e^{at}\)</td><td>\(\displaystyle \frac{1}{s-a}, \quad s&gt;a\)</td></tr>
+    <tr><td class="alinha-esq">3.&nbsp;\(\displaystyle t^n, \quad n \mt{um inteiro positivo}\)</td><td>\(\displaystyle \frac{n!}{s^{n+1}}, \quad s&gt;0\)</td></tr>
+    <tr><td class="alinha-esq">4.&nbsp;\(\displaystyle t^p, \quad p&gt;-1\)</td><td>\(\displaystyle \frac{\Gamma(p+1)}{s^{p+1}}, \quad s&gt;0\)</td></tr>
+    <tr><td class="alinha-esq">5.&nbsp;\(\displaystyle \sen(at)\)</td><td>\(\displaystyle \frac{a}{s^2+a^2}, \quad s&gt;0\)</td></tr>
+    <tr><td class="alinha-esq">6.&nbsp;\(\displaystyle \cos(at)\)</td><td>\(\displaystyle \frac{s}{s^2+a^2}, \quad s&gt;0\)</td></tr>
+    <tr><td class="alinha-esq">7.&nbsp;\(\displaystyle \senh(at)\)</td><td>\(\displaystyle \frac{a}{s^2-a^2}, \quad s&gt;|a|\)</td></tr>
+    <tr><td class="alinha-esq">8.&nbsp;\(\displaystyle \cosh(at)\)</td><td>\(\displaystyle \frac{s}{s^2-a^2}, \quad s&gt;|a|\)</td></tr>
+    <tr><td class="alinha-esq">9.&nbsp;\(\displaystyle e^{at}\sen(bt)\)</td><td>\(\displaystyle \frac{b}{(s-a)^2+b^2}, \quad s&gt;a\)</td></tr>
+    <tr><td class="alinha-esq">10.&nbsp;\(\displaystyle e^{at}\cos(bt)\)</td><td>\(\displaystyle \frac{s-a}{(s-a)^2+b^2}, \quad s&gt;a\)</td></tr>
+    <tr><td class="alinha-esq">11.&nbsp;\(\displaystyle t^ne^{at}, \quad n \mt{um inteiro positivo}\)</td><td>\(\displaystyle \frac{n!}{(s-a)^{n+1}}, \quad s&gt;a\)</td></tr>
+    <tr><td class="alinha-esq">12.&nbsp;\(\displaystyle u_c(t) = \begin{cases} 0, & t&lt;c \\ 1, & t\geq c \end{cases}\)</td><td>\(\displaystyle \frac{e^{-cs}}{s}, \quad s&gt;0\)</td></tr>
+    <tr><td class="alinha-esq">13.&nbsp;\(\displaystyle u_c(t)\,f(t-c)\)</td><td>\(\displaystyle e^{-cs}F(s)\)</td></tr>
+    <tr><td class="alinha-esq">14.&nbsp;\(\displaystyle e^{ct}f(t)\)</td><td>\(\displaystyle F(s-c)\)</td></tr>
+    <tr><td class="alinha-esq">15.&nbsp;\(\displaystyle f(ct)\)</td><td>\(\displaystyle \frac{1}{c}F\left(\frac{s}{c}\right), \quad c&gt;0\)</td></tr>
+  </tbody></table></div>
+  <div class="rodape">4</div>
+</section>
+
+<section class="pagina">
+  <div class="linha-objeto fragment"><div class="ambiente" data-tipo="exemplo" id="ex:q8d4z" data-num="2"><p class="sem-recuo"><span class="rotulo amb-titulo">Exemplo 2:</span>&nbsp;Encontre a solução da equação diferencial \(y''+y=\sen(2t)\) satisfazendo as condições iniciais \(y(0)=2\) e \(y'(0)=1\).</p></div></div>
+  <p class="sem-recuo fragment" data-junto="j16"><span class="rotulo"><b>Resolução:</b></span> <span class="cor-azul">Supondo que <span class="eq-cor cor-azul">\(y(t)\)</span> satisfaz as condições do <a class="ref" href="#teo:c4n8x">Teorema 2</a>, então</span></p>
+  <div class="eq fragment" data-junto="j16"><span class="eq-cor cor-azul">\[ \L\{y''\} + Y = \L\{\sen(2t)\}. \]</span></div>
+  <p class="sem-recuo fragment" data-junto="j17"><span class="cor-azul">Para <span class="eq-cor cor-azul">\(\L\{y''\} = s^2Y-sy(0)-y'(0)\)</span> e <span class="eq-cor cor-azul">\(\L\{\sen(at)\} = \frac{a}{s^2+a^2}\)</span>, temos</span></p>
+  <div class="eq fragment"><span class="eq-cor cor-azul">\[ s^2Y(s) - \mk{c1}{sy(0)} - \mk{c2}{y'(0)} + Y(s) = \frac{2}{s^2+4}. \]</span></div>
+  <p class="sem-recuo fragment" data-junto="j18"><span class="marca" data-marca="c1" data-tipo="cancela-baixo" data-cor="vermelho" data-texto="2"></span><span class="marca" data-marca="c2" data-tipo="cancela-baixo" data-cor="vermelho" data-texto="1"></span><span class="cor-azul">Substituindo <span class="eq-cor cor-azul">\(y(0)\)</span> e <span class="eq-cor cor-azul">\(y'(0)\)</span> pelos valores dados nas condições iniciais e isolando <span class="eq-cor cor-azul">\(Y(s)\)</span>, obtemos</span></p>
+  <div class="eq alinha-centro fragment"><span class="eq-cor cor-azul">\(\displaystyle Y(s^2+1) = \frac{2}{s^2+4} + 2s + 1\)</span><span class="fragment"><span class="eq-cor cor-azul">\(\displaystyle \Imp Y(s) = \frac{2s^3+s^2+8s+6}{(s^2+1)(s^2+4)},\)</span></span></div>
+  <p class="sem-recuo fragment" data-junto="j19"><span class="cor-azul">que agora precisamos separar em frações parciais. Mas, como os fatores no denominador são quadráticos irredutíveis, então as frações parciais são da forma</span></p>
+  <div class="eq fragment"><span class="eq-cor cor-azul">\[ Y(s) = \frac{2s^3+s^2+8s+6}{(s^2+1)(s^2+4)} = \frac{as+b}{s^2+1} + \frac{cs+d}{s^2+4}. \]</span></div>
+  <p class="fragment" data-junto="j20"><span class="cor-azul">Tirando o M.M.C. e eliminando os denominadores, temos</span></p>
+  <div class="eq fragment" data-junto="j20"><span class="eq-cor cor-azul">\[ 2s^3+s^2+8s+6 = (a+c)s^3 + (b+d)s^2 + (4a+c)s + (4b+d). \]</span></div>
+  <p class="fragment" data-junto="j21"><span class="cor-azul">Isso nos leva a 2 sistemas 2×2:</span></p>
+  <div class="eq alinha-centro fragment" data-junto="j21"><span class="eq-cor cor-azul">\(\displaystyle \begin{array}{ll} a+c=2, & b+d=1, \\ 4a+c=8, & 4b+d=6 \end{array}\)</span><span class="fragment"><span class="eq-cor cor-azul">\(\displaystyle \Imp \begin{array}{ll} a=2, & b=5/3, \\ c=0, & d=-2/3. \end{array}\)</span></span></div>
+  <p class="sem-recuo fragment" data-junto="j22"><span class="cor-azul">Portanto,</span></p>
+  <div class="eq fragment" data-junto="j22"><span class="eq-cor cor-azul">\[ Y(s) = \frac{as+b}{s^2+1} + \frac{cs+d}{s^2+4} = \frac{2s}{s^2+1} + \frac{5/3}{s^2+1} - \frac{2/3}{s^2+4}. \]</span></div>
+  <p class="sem-recuo fragment" data-junto="j23"><span class="cor-azul">Logo,</span></p>
+  <div class="eq fragment" data-junto="j23"><span class="eq-cor cor-azul">\[ y(t) = 2\cos(t) + \frac{5}{3}\sen(t) - \frac{1}{3}\sen(2t), \]</span></div>
+  <p class="sem-recuo fragment" data-junto="j23"><span class="cor-azul">que <span data-mk="h1">satisfaz a hipótese inicial</span>.</span><span class="fragment"><span class="marca" data-marca="h1" data-tipo="destaque" data-cor="laranja"></span><span class="marca" data-tipo="desenho" data-tracos="texto laranja 15: 300,34" data-texto="(basta que tenha sido possível escrever a solução"></span><span class="marca" data-tipo="desenho" data-tracos="texto laranja 15: 300,54" data-texto="em função de transformadas conhecidas)"></span></span><span class="fragment fim-exemplo">◼</span></p>
+  <div class="rodape">5</div>
+</section>
+
+<section class="pagina">
+  <div class="linha-objeto fragment"><div class="ambiente" data-tipo="exemplo" id="ex:m2v6p" data-num="3"><p class="sem-recuo"><span class="rotulo amb-titulo">Exemplo 3:</span>&nbsp;Encontre a solução da equação diferencial \(y''-y=0\) com as condições iniciais \(y(0)=0\) e \(y'(0)=1\).</p></div></div>
+  <p class="sem-recuo fragment"><span class="rotulo"><b>Resolução:</b></span> <span class="cor-azul"><span class="eq-cor cor-azul">\(\L\{y''\} - Y = 0\)</span></span></p>
+  <div class="eq fragment"><span class="eq-cor cor-azul">\[ s^2Y - \mk{c3}{sy(0)} - \mk{c4}{y'(0)} - Y = 0 \]</span><span class="fragment"><span class="marca" data-marca="c3" data-tipo="cancela-baixo" data-cor="vermelho" data-texto="0"></span><span class="marca" data-marca="c4" data-tipo="cancela-baixo" data-cor="vermelho" data-texto="1"></span></span></div>
+  <div class="eq alinha-centro fragment"><span class="eq-cor cor-azul">\(\displaystyle Y(s^2-1) = 1\)</span><span class="fragment"><span class="eq-cor cor-azul">\(\displaystyle \Imp Y = \frac{1}{s^2-1}.\)</span></span></div>
+  <p class="fragment" data-junto="j25"><span class="cor-azul">As raízes do polinômio <span class="eq-cor cor-azul">\(s^2-1\)</span> são <span class="eq-cor cor-azul">\(s=\pm 1\)</span>; logo, <span class="eq-cor cor-azul">\(Y\)</span> pode ser expandido nas frações parciais</span></p>
+  <div class="eq fragment" data-junto="j26"><span class="eq-cor cor-azul">\[ Y = \frac{1}{s^2-1} = \frac{a}{s-1} + \frac{b}{s+1}. \]</span></div>
+  <p class="sem-recuo fragment" data-junto="j26"><span class="cor-azul">Assim,</span></p>
+  <div class="eq alinha-centro fragment" data-junto="j26"><span class="eq-cor cor-azul">\(\displaystyle 1 = a(s+1) + b(s-1)\)</span><span class="fragment"><span class="eq-cor cor-azul">\(\displaystyle \Imp 0\cdot s + 1 = (a+b)s + (a-b).\)</span></span></div>
+  <p class="sem-recuo fragment" data-junto="j27"><span class="cor-azul">Logo,</span></p>
+  <div class="eq alinha-centro fragment" data-junto="j27"><span class="eq-cor cor-azul">\(\displaystyle \begin{array}{l} a+b=0 \\ a-b=1 \end{array}\)</span><span class="fragment"><span class="eq-cor cor-azul">\(\displaystyle \Imp \begin{array}{l} a=1/2 \\ b=-1/2. \end{array}\)</span></span></div>
+  <p class="sem-recuo fragment" data-junto="j28"><span class="cor-azul">Portanto,</span></p>
+  <div class="eq fragment" data-junto="j28"><span class="eq-cor cor-azul">\[ Y = \frac{1/2}{s-1} - \frac{1/2}{s+1}. \]</span></div>
+  <p class="sem-recuo fragment" data-junto="j29"><span class="cor-azul">Segue que,</span></p>
+  <div class="eq fragment" data-junto="j29"><span class="eq-cor cor-azul">\[ y(t) = \frac{e^{t}}{2} - \frac{e^{-t}}{2}. \]</span><span class="fragment fim-exemplo">◼</span></div>
+  <p class="fragment" data-junto="j30">Mas, note que</p>
+  <div class="eq fragment" data-junto="j30">\[ y(t) = \frac{e^{t}-e^{-t}}{2} = \senh t, \]</div>
+  <p class="sem-recuo fragment">e que \(\L\{\senh t\} = \dfrac{1}{s^2-1}\).</p>
+  <p class="fragment">Logo, poderíamos ter concluído a solução acima já na 3ª linha da resolução, tendo notado isso.</p>
+  <div class="rodape">6</div>
+</section>
+
+</main>
+</body></html>
