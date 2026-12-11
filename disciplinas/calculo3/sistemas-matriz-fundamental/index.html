@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR" data-strata="leitor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matriz Fundamental</title>
+<!--
+  Apostila feita com o Strata.viz (github.com/fabiolimath/Strata.viz). As
+  convenções do HTML estão no README do Strata. As macros do Preambulo
+  (github.com/fabiolimath/Preambulo, fol-MathJax.sty) vão no bloco
+  text/x-tex-macros abaixo.
+-->
+<link rel="stylesheet" href="https://fabiolimath.github.io/strata/strata.css">
+<script src="https://fabiolimath.github.io/strata/strata.js"></script>
+<script type="text/x-tex-macros">
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%     Comandos para modo Matemático     %%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\mt}[1]{{\:\mbox{#1}}\:}	% Texto no modo math
+
+% \pm redefinido: "mais ou menos" em que o + não encosta no - (como no \pm
+% original): o - é a linha do \underline, um pouco abaixo do +, e o \vcenter
+% centraliza o conjunto na altura do + e do - à volta. Esta forma do \vcenter
+% é a do MathJax; o fol-LaTeX.sty a redefine para o LaTeX.
+% \Pm é sinônimo, para textos antigos.
+\renewcommand{\pm}{\mathbin{\vcenter{\mkern1mu\underline{\mkern-1mu+\mkern-1mu}\mkern1mu}}}
+\newcommand{\Pm}{\pm}
+
+%%%%%%% Forçar \displaystyle dentro do \frac
+ % By Mico at https://tex.stackexchange.com/questions/173899/fractions-with-large-elements
+\newcommand{\ddfrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}
+\newcommand{\ffrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}	% Igual ao \ddfrac
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%        Funções    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\md}[1]{\mathop{\overline{\!#1}\,}\nolimits}	% Média
+
+\newcommand{\sen}{\operatorname{sen}}		% Função Seno
+\newcommand{\tg}{\operatorname{tg}}			% Função Tangente
+\newcommand{\s}{\sen}						% Versão curta para seno
+\newcommand{\q}{\cos}						% Versão curta para cosseno
+\newcommand{\senh}{\operatorname{senh}}		% Função seno hiperbólico
+\newcommand{\cotg}{\operatorname{cotg}}		% Função cotangente
+\newcommand{\arctg}{\operatorname{arc\,tg}}	% Função arco tangente
+\newcommand{\arcsen}{\operatorname{arc\,sen}}	% Função arco seno
+
+\newcommand{\ee}{\operatorname{e}}		% Função exponencial
+\newcommand{\ii}{\mathbf{i}}			% Número imaginário, sem o itálico do modo math
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Setas %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\Lo}{\longrightarrow}		% Seta para direita longa (usado em def. funções)
+\newcommand{\sss}{\Leftrightarrow}		% Seta de se e somente se (ou equivalente)
+\newcommand{\SSS}{\Longleftrightarrow}	% Seta Longa de se e somente se (ou equivalente)
+\newcommand{\imp}{\ \Rightarrow\ \ }	% Seta de se ... então (ou implica em)
+\newcommand{\Imp}{\quad\Rightarrow\quad}	% Seta de Implicação com espaços
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% Conjuntos %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\vazio}{\varnothing}		% Conjunto Vazio (mais bacana e mais usual)
+\newcommand{\menosconj}{\smallsetminus}	% Menos para conjuntos (mais bacana)
+% \leq e \geq (e os sinônimos \le e \ge) redefinidos com o traço inclinado.
+% \Leq e \Geq são sinônimos, para textos antigos.
+\renewcommand{\leq}{\leqslant}			% Menor ou Igual (mais bacana)
+\renewcommand{\geq}{\geqslant}			% Maior ou Igual (mais bacana)
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\newcommand{\Leq}{\leq}
+\newcommand{\Geq}{\geq}
+
+\newcommand{\scC}{\mathscr{C}}	% script - C - Conjunto das Funções Contínuas
+\renewcommand{\L}{\mathcal{L}}	% Call   - L - Transformada de Laplace
+\newcommand{\bbC}{\mathbb{C}}	% Duplo  - C - Numeros Complexos
+\newcommand{\bbR}{\mathbb{R}}	% Duplo  - R - Numeros Reais
+\newcommand{\bbZ}{\mathbb{Z}}	% Duplo  - Z - Numeros Inteiros
+\newcommand{\bbN}{\mathbb{N}}	% Duplo  - N - Numeros Naturais
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%   Cores em modo matemático   %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Os nomes do xcolor e do CSS (usado pelo MathJax) nem sempre dão a mesma
+% cor. Estas definições repetem os valores do xcolor, para que o MathJax
+% mostre as mesmas cores do PDF (no LaTeX não mudam nada).
+\definecolor{brown}{rgb}{0.75,0.5,0.25}
+\definecolor{orange}{rgb}{1,0.5,0}
+\definecolor{purple}{rgb}{0.75,0,0.25}
+\definecolor{violet}{rgb}{0.5,0,0.5}
+\definecolor{lightgray}{rgb}{0.75,0.75,0.75}
+
+\newcommand{\red}[1]{{\textcolor{red}{#1}}}           % Vermelho
+\newcommand{\blue}[1]{{\textcolor{blue}{#1}}}         % Azul
+\newcommand{\cyan}[1]{{\textcolor{cyan}{#1}}}         % Azul claro
+\newcommand{\green}[1]{{\textcolor{teal}{#1}}}        % Verde azulado
+\newcommand{\olive}[1]{{\textcolor{olive}{#1}}}       % Verde escuro
+\newcommand{\orange}[1]{{\textcolor{orange}{#1}}}     % Laranja
+\newcommand{\magenta}[1]{{\textcolor{magenta}{#1}}}   % vermelho-rosado
+\newcommand{\brown}[1]{{\textcolor{brown}{#1}}}       % Marron
+\newcommand{\gray}[1]{{\textcolor{gray}{#1}}}         % Cinza
+\newcommand{\lgray}[1]{{\textcolor{lightgray}{#1}}}   % Cinza claro
+\newcommand{\purple}[1]{{\textcolor{purple}{#1}}}     % Roxo (parece vermelho escuro)
+\newcommand{\violet}[1]{{\textcolor{violet}{#1}}}     % Violeta (parece roxo)
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%             Cálculo         %%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\dd}[1]{\frac{d}{d #1}}					% Derivada escalar
+\newcommand{\pp}[1][x]{\frac{\partial}{\partial #1}}	% Derivada parcial (padrão: x)
+\newcommand{\Int}{\int\limits}						% Integral com Domínio escrito abaixo
+\newcommand{\II}{\iint\limits}						% Integral Dupla com Domínio escrito abaixo
+\newcommand{\III}{\iiint\limits}					% Integral Tripla com Domínio escrito abaixo
+
+% Seta vermelha cortando a expressão e apontando para o valor dela, por
+% padrão 0. Ex.: \zer{\cos(2\theta)}   \zer[1]{\frac{x^2}{x^2}}
+% A seta sobe da esquerda para a direita (é o \cancelto do pacote cancel).
+% As versões antigas, em TikZ (seta descendo, cor e tamanho opcionais), são
+% \Zer e \Zerup, no fol-LaTeX.sty.
+\newcommand{\zer}[2][0]{\textcolor{red}{\cancelto{\scriptstyle #1}{\textcolor{black}{#2}}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%     CÁLCULO VETORIAL    %%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Vetores Canônicos
+\newcommand{\ci}{\boldsymbol{\stackrel{\rightarrow}{i}}}
+\newcommand{\cj}{\boldsymbol{\stackrel{\rightarrow}{j}}}
+\newcommand{\ck}{\boldsymbol{\stackrel{\rightarrow}{k}}}
+
+\newcommand{\bbi}{\boldsymbol{\:i}}
+\newcommand{\bbj}{\boldsymbol{\:j}}
+\newcommand{\bbk}{\boldsymbol{\:k}}
+
+
+% Vetor por extenso. Ex.: \lv{1, 2, 3}
+\newcommand{\lv}[1]{\left\langle #1 \right\rangle}
+
+\newcommand{\vt}[1]{\stackrel{\rightarrow}{#1}}						% Vetor
+\newcommand{\Vt}[1]{\stackrel{\longrightarrow}{#1}}					% Vetor com seta maior, para segmentos.
+\newcommand{\rt}[2][r]{\vt{#1}\!\!\!_{(#2)}}				% Função vetorial. Ex.: \rt{t} = r(t), \rt[F]{t} = F(t)
+\newcommand{\esc}[2]{\vt{#1}\cdot\vt{#2}}							% Produto Interno ou Escalar
+\newcommand{\vet}[2]{\,\vt{#1} \!\!\times\! \vt{#2}}				% Produto Vetorial
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}						% Módulo do vetor
+\newcommand{\curl}[1]{\nabla \times \vt{#1}}						% Rotacional
+\newcommand{\dr}{\!\cdot \, d \! \stackrel{\rightarrow}{r}\,}		% Diferencial Vetorial de linha dr
+\newcommand{\dvt}[1]{\, \cdot \, \stackrel{}{d} \stackrel{\rightarrow}{#1}}	% Diferencial Vetorial personalizável
+\newcommand{\dS}{\cdot\stackrel{}{d} \stackrel{\rightarrow}{S}\,}	% Diferencial Vetorial de superfície dS
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%              Ambientes      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Bloco de equações com Chave à esquerda
+% Deve ser chamado dentro do modo matemático
+% Opção padrão: até 9 colunas alinhadas à esquerda
+\newenvironment{ea}[1][lllllllll]{\left\{\begin{array}{#1}}{\end{array}\right.}
+
+\newcommand{\Det}[1]{\left|\begin{array}{cccccccc} #1 \end{array}\right|}
+\newcommand{\Mat}[1]{\left(\begin{array}{cccccccc} #1 \end{array}\right)}
+\newcommand{\Sis}[1]{\left\{\begin{array}{rrrrrrr} #1 \end{array}\right.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+</script>
+</head>
+<body>
+<main class="apostila" data-versao="1ubty2mu3en">
+
+<section class="pagina">
+  <h1 class="fragment" data-junto="j1">Sistemas de Equações Lineares de Primeira Ordem</h1>
+  <h2 class="fragment" data-junto="j1">7.7 - Matriz Fundamental</h2>
+  <p class="fragment" data-junto="j2">Como vimos, para um sistema de equações diferenciais de primeira ordem, homogêneo, com coeficientes constantes, da forma</p>
+  <div class="eq fragment" data-junto="j2">\[ \mathbf{x}' = \mathbf{A}\mathbf{x}, \]</div>
+  <p class="sem-recuo fragment" data-junto="j2">se sua matriz for diagonalizável, ele tem solução geral</p>
+  <div class="eq fragment" data-junto="j2">\[ \mathbf{x} = c_1\mathbf{x}_1 + c_2\mathbf{x}_2 + \cdots + c_n\mathbf{x}_n. \]</div>
+  <p class="fragment" data-junto="j3">Se adicionarmos uma condição inicial</p>
+  <div class="eq fragment" data-junto="j3">\[ \mathbf{x}(t_0) = \mathbf{x}_0 = \big(x_1(t_0), \cdots, x_n(t_0)\big)^T, \]</div>
+  <p class="sem-recuo fragment" data-junto="j3">será necessário determinar as constantes na solução geral de acordo com ela.</p>
+  <p class="fragment" data-junto="j4">Escrevendo a solução geral de forma matricial, \(\mathbf{x} = \mathbf{X}\mathbf{c}\), onde \(\mathbf{X}\) (maiúsculo) é a matriz cujas colunas são as soluções \(\mathbf{x}_i\) do conjunto fundamental, a condição inicial nos dá</p>
+  <div class="eq fragment" data-junto="j4">\[ \mathbf{X}(t_0)\,\mathbf{c} = \mathbf{x}_0, \]</div>
+  <p class="sem-recuo fragment" data-junto="j4">um sistema em que as variáveis são \(\mathbf{c} = (c_1, \cdots, c_n)^T\).</p>
+  <p class="fragment" data-junto="j4">A matriz \(\mathbf{X}\) é chamada de Matriz Fundamental do sistema: é a matriz que contém a solução geral. Mas, para um problema de valor inicial, ainda é necessário resolver o sistema acima para obter o vetor de constantes.</p>
+  <p class="fragment" data-junto="j5">Seria ótimo se pudéssemos resolver um sistema desses como fazíamos com equações de 1ª ordem, de modo que</p>
+  <div class="eq fragment" data-junto="j5">\[ x' = ax, \;\; x(0) = x_0 \Imp x = x_0\ee^{at}. \]</div>
+  <p class="fragment" data-junto="j6">Se pudéssemos escrever a solução do sistema acima nesse formato, seria algo como</p>
+  <div class="eq fragment" data-junto="j6">\[ \mathbf{x}' = \mathbf{A}\mathbf{x}, \; \mathbf{x}(t_0) = \mathbf{x}_0 \Imp \mathbf{x} = \ee^{\mathbf{A}t}\mathbf{x}_0, \]</div>
+  <p class="sem-recuo fragment">onde \(\ee^{\mathbf{A}t}\) seria uma matriz mágica que, ao multiplicar o vetor de condições iniciais, nos leva à solução do problema...</p>
+  <div class="rodape">1</div>
+</section>
+
+<section class="pagina">
+  <p class="fragment">Mas o que seria essa exponencial elevada a uma matriz? Bom, se isso não existe, vamos defini-la 😉</p>
+  <p class="fragment" data-junto="j7">Recordemos a expansão em série de potências da função exponencial</p>
+  <div class="eq fragment" data-junto="j7">\[ \ee^{at} = \sum_{n=0}^\infty \frac{a^nt^n}{n!} = 1 + \sum_{n=1}^\infty \frac{a^nt^n}{n!}, \]</div>
+  <p class="sem-recuo fragment" data-junto="j7">que converge para todo \(t\) real. <span class="fragment" data-junto="j8">Substituindo o escalar \(a\) pela matriz \(A\) e colocando \(I\), a matriz identidade, no lugar de 1, reescrevemos a série</span></p>
+  <div class="eq fragment" data-junto="j8">\[ I + \sum_{n=1}^\infty \frac{A^nt^n}{n!}. \]</div>
+  <p class="fragment">Cada termo da série é uma matriz. Somando as matrizes termo a termo, temos uma matriz em que cada termo é uma série que converge para uma exponencial. <span class="fragment" data-junto="j9">Assim, denotamos a matriz</span></p>
+  <div class="eq fragment" data-junto="j9">\[ \ee^{\mathbf{A}t} = I + \sum_{n=1}^\infty \frac{A^nt^n}{n!} \]</div>
+  <p class="sem-recuo fragment" data-junto="j9">como a matriz das somas das séries à direita.</p>
+  <p class="fragment">Vou poupar vocês das demonstrações, mas fiquem tranquilos: a matriz definida acima atende a todas as propriedades operatórias das matrizes convencionais. Além disso, veja que, se derivarmos a série termo a termo, temos</p>
+  <div class="eq passo fragment">\(\displaystyle \frac{d}{dt}\ee^{\mathbf{A}t} = \sum_{n=1}^\infty \frac{A^nt^{n-1}}{(n-1)!}\)<span class="fragment">\(\displaystyle {}= A + \sum_{n=2}^\infty \frac{A^nt^{n-1}}{(n-1)!}\)</span></div>
+  <div class="eq passo fragment">\(\displaystyle \hphantom{\frac{d}{dt}\ee^{\mathbf{A}t}} = A\left(I + \sum_{n=2}^\infty \frac{A^{n-1}t^{n-1}}{(n-1)!}\right)\)</div>
+  <div class="eq passo fragment">\(\displaystyle \hphantom{\frac{d}{dt}\ee^{\mathbf{A}t}} = A\left(I + \sum_{n=1}^\infty \frac{A^{n}t^{n}}{n!}\right).\)</div>
+  <p class="sem-recuo fragment" data-junto="j10">Logo, \(\displaystyle \frac{d}{dt}\ee^{\mathbf{A}t} = A\cdot\ee^{\mathbf{A}t}\). <span class="fragment" data-junto="j11">Ou seja, a matriz \(\mathbf{\Phi} = \ee^{\mathbf{A}t}\) é a solução da EDO</span></p>
+  <div class="eq fragment" data-junto="j11">\[ \mathbf{x}' = \mathbf{A}\mathbf{x}. \]</div>
+  <p class="fragment">\(\mathbf{\Phi}\) é a Matriz Fundamental Principal. Ok, mas como obter a exponencial de uma matriz? Não é simples, de modo geral, mas há um caso em que sim.</p>
+  <div class="rodape">2</div>
+</section>
+
+<section class="pagina">
+  <p class="fragment" data-junto="j12">Sabemos da Álgebra Linear que, se a matriz \(\mathbf{A}\) é diagonalizável, então existe uma base de autovetores de \(\mathbf{A}\) que, colocados como colunas de uma matriz \(\mathbf{T}\), nos dão</p>
+  <div class="eq fragment" data-junto="j12">\[ \mathbf{T}^{-1}\!\mathbf{A}\mathbf{T} = \mathbf{D}, \]</div>
+  <p class="sem-recuo fragment" data-junto="j12">onde \(\mathbf{D}\) é a forma diagonal de \(\mathbf{A}\). <span class="fragment">Especificamente, \(\mathbf{D}\) tem como diagonal os autovalores de \(\mathbf{A}\).</span></p>
+  <p class="fragment">No caso de uma matriz diagonal \(\mathbf{D}\), onde \(r_1, \dots, r_n\) são os termos na diagonal, a exponencial \(\ee^{\mathbf{D}t}\) é uma matriz diagonal, cujos termos na diagonal são \(\ee^{r_it}\). <span class="fragment" data-junto="j13">Assim, o sistema \(\mathbf{y}' = \mathbf{D}\mathbf{y}\) tem solução</span></p>
+  <div class="eq fragment" data-junto="j13">\[ \mathbf{y} = \ee^{\mathbf{D}t} = \Mat{ \ee^{r_1t} & & \\ & \ddots & \\ & & \ee^{r_nt} }. \]</div>
+  <p class="fragment" data-junto="j14">Levando de volta para a matriz \(\mathbf{A}\), temos que</p>
+  <div class="eq fragment" data-junto="j14">\[ \mathbf{y}' = \mathbf{D}\mathbf{y} \Imp \mathbf{y}' = \mathbf{T}^{-1}\!\mathbf{A}\mathbf{T}\mathbf{y} \Imp \mathbf{T}\mathbf{y}' = \mathbf{A}\mathbf{T}\mathbf{y} \]</div>
+  <div class="eq fragment" data-junto="j15">\[ \Imp (\mathbf{T}\mathbf{y})' = \mathbf{A}(\mathbf{T}\mathbf{y}) \Imp \mathbf{x} = \mathbf{T}\mathbf{y}, \]</div>
+  <p class="sem-recuo fragment" data-junto="j15">pois \(\mathbf{x}' = \mathbf{A}\mathbf{x}\).</p>
+  <p class="fragment" data-junto="j16">Portanto, uma solução do sistema \(\mathbf{x}' = \mathbf{A}\mathbf{x}\) pode ser dada por</p>
+  <div class="eq fragment" data-junto="j16">\[ \mathbf{X} = \mathbf{T}\cdot\ee^{\mathbf{D}t}. \]</div>
+  <p class="fragment" data-junto="j17">Note que a solução acima, escrita em função dos autovetores (\(\mathbf{T}\)) e autovalores (\(\mathbf{D}\)) de \(\mathbf{A}\), é a mesma solução apresentada antes.</p>
+  <p class="sem-recuo fragment" data-junto="j17">Além disso, essa solução não é \(\mathbf{\Phi} = \ee^{\mathbf{A}t}\). Ainda seria necessário obter \(\mathbf{T}^{-1}\) para levar \(\mathbf{D}\) em \(\mathbf{A}\). Ou seja,</p>
+  <div class="eq fragment" data-junto="j17">\[ \mathbf{\Phi} = \mathbf{T}\cdot\ee^{\mathbf{D}t}\cdot\mathbf{T}^{-1}. \]</div>
+  <p class="fragment">Isso não é necessário para se obter a solução geral, mas fornece um método prático para se resolver problemas de valor inicial com a mesma matriz do sistema, mas múltiplas condições iniciais.</p>
+  <div class="rodape">3</div>
+</section>
+
+</main>
+</body></html>
