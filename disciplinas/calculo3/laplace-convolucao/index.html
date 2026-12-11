@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR" data-strata="leitor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolução</title>
+<!--
+  Apostila feita com o Strata.viz (github.com/fabiolimath/Strata.viz). As
+  convenções do HTML estão no README do Strata. As macros do Preambulo
+  (github.com/fabiolimath/Preambulo, fol-MathJax.sty) vão no bloco
+  text/x-tex-macros abaixo.
+-->
+<link rel="stylesheet" href="https://fabiolimath.github.io/strata/strata.css">
+<script src="https://fabiolimath.github.io/strata/strata.js"></script>
+<script type="text/x-tex-macros">
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%     Comandos para modo Matemático     %%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\mt}[1]{{\:\mbox{#1}}\:}	% Texto no modo math
+
+% \pm redefinido: "mais ou menos" em que o + não encosta no - (como no \pm
+% original): o - é a linha do \underline, um pouco abaixo do +, e o \vcenter
+% centraliza o conjunto na altura do + e do - à volta. Esta forma do \vcenter
+% é a do MathJax; o fol-LaTeX.sty a redefine para o LaTeX.
+% \Pm é sinônimo, para textos antigos.
+\renewcommand{\pm}{\mathbin{\vcenter{\mkern1mu\underline{\mkern-1mu+\mkern-1mu}\mkern1mu}}}
+\newcommand{\Pm}{\pm}
+
+%%%%%%% Forçar \displaystyle dentro do \frac
+ % By Mico at https://tex.stackexchange.com/questions/173899/fractions-with-large-elements
+\newcommand{\ddfrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}
+\newcommand{\ffrac}[2]{\frac{\displaystyle #1}{\displaystyle #2}}	% Igual ao \ddfrac
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%        Funções    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\md}[1]{\mathop{\overline{\!#1}\,}\nolimits}	% Média
+
+\newcommand{\sen}{\operatorname{sen}}		% Função Seno
+\newcommand{\tg}{\operatorname{tg}}			% Função Tangente
+\newcommand{\s}{\sen}						% Versão curta para seno
+\newcommand{\q}{\cos}						% Versão curta para cosseno
+\newcommand{\senh}{\operatorname{senh}}		% Função seno hiperbólico
+\newcommand{\cotg}{\operatorname{cotg}}		% Função cotangente
+\newcommand{\arctg}{\operatorname{arc\,tg}}	% Função arco tangente
+\newcommand{\arcsen}{\operatorname{arc\,sen}}	% Função arco seno
+
+\newcommand{\ee}{\operatorname{e}}		% Função exponencial
+\newcommand{\ii}{\mathbf{i}}			% Número imaginário, sem o itálico do modo math
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Setas %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\Lo}{\longrightarrow}		% Seta para direita longa (usado em def. funções)
+\newcommand{\sss}{\Leftrightarrow}		% Seta de se e somente se (ou equivalente)
+\newcommand{\SSS}{\Longleftrightarrow}	% Seta Longa de se e somente se (ou equivalente)
+\newcommand{\imp}{\ \Rightarrow\ \ }	% Seta de se ... então (ou implica em)
+\newcommand{\Imp}{\quad\Rightarrow\quad}	% Seta de Implicação com espaços
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%% Conjuntos %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\vazio}{\varnothing}		% Conjunto Vazio (mais bacana e mais usual)
+\newcommand{\menosconj}{\smallsetminus}	% Menos para conjuntos (mais bacana)
+% \leq e \geq (e os sinônimos \le e \ge) redefinidos com o traço inclinado.
+% \Leq e \Geq são sinônimos, para textos antigos.
+\renewcommand{\leq}{\leqslant}			% Menor ou Igual (mais bacana)
+\renewcommand{\geq}{\geqslant}			% Maior ou Igual (mais bacana)
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+\newcommand{\Leq}{\leq}
+\newcommand{\Geq}{\geq}
+
+\newcommand{\scC}{\mathscr{C}}	% script - C - Conjunto das Funções Contínuas
+\renewcommand{\L}{\mathcal{L}}	% Call   - L - Transformada de Laplace
+\newcommand{\bbC}{\mathbb{C}}	% Duplo  - C - Numeros Complexos
+\newcommand{\bbR}{\mathbb{R}}	% Duplo  - R - Numeros Reais
+\newcommand{\bbZ}{\mathbb{Z}}	% Duplo  - Z - Numeros Inteiros
+\newcommand{\bbN}{\mathbb{N}}	% Duplo  - N - Numeros Naturais
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%   Cores em modo matemático   %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Os nomes do xcolor e do CSS (usado pelo MathJax) nem sempre dão a mesma
+% cor. Estas definições repetem os valores do xcolor, para que o MathJax
+% mostre as mesmas cores do PDF (no LaTeX não mudam nada).
+\definecolor{brown}{rgb}{0.75,0.5,0.25}
+\definecolor{orange}{rgb}{1,0.5,0}
+\definecolor{purple}{rgb}{0.75,0,0.25}
+\definecolor{violet}{rgb}{0.5,0,0.5}
+\definecolor{lightgray}{rgb}{0.75,0.75,0.75}
+
+\newcommand{\red}[1]{{\textcolor{red}{#1}}}           % Vermelho
+\newcommand{\blue}[1]{{\textcolor{blue}{#1}}}         % Azul
+\newcommand{\cyan}[1]{{\textcolor{cyan}{#1}}}         % Azul claro
+\newcommand{\green}[1]{{\textcolor{teal}{#1}}}        % Verde azulado
+\newcommand{\olive}[1]{{\textcolor{olive}{#1}}}       % Verde escuro
+\newcommand{\orange}[1]{{\textcolor{orange}{#1}}}     % Laranja
+\newcommand{\magenta}[1]{{\textcolor{magenta}{#1}}}   % vermelho-rosado
+\newcommand{\brown}[1]{{\textcolor{brown}{#1}}}       % Marron
+\newcommand{\gray}[1]{{\textcolor{gray}{#1}}}         % Cinza
+\newcommand{\lgray}[1]{{\textcolor{lightgray}{#1}}}   % Cinza claro
+\newcommand{\purple}[1]{{\textcolor{purple}{#1}}}     % Roxo (parece vermelho escuro)
+\newcommand{\violet}[1]{{\textcolor{violet}{#1}}}     % Violeta (parece roxo)
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%             Cálculo         %%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\dd}[1]{\frac{d}{d #1}}					% Derivada escalar
+\newcommand{\pp}[1][x]{\frac{\partial}{\partial #1}}	% Derivada parcial (padrão: x)
+\newcommand{\Int}{\int\limits}						% Integral com Domínio escrito abaixo
+\newcommand{\II}{\iint\limits}						% Integral Dupla com Domínio escrito abaixo
+\newcommand{\III}{\iiint\limits}					% Integral Tripla com Domínio escrito abaixo
+
+% Seta vermelha cortando a expressão e apontando para o valor dela, por
+% padrão 0. Ex.: \zer{\cos(2\theta)}   \zer[1]{\frac{x^2}{x^2}}
+% A seta sobe da esquerda para a direita (é o \cancelto do pacote cancel).
+% As versões antigas, em TikZ (seta descendo, cor e tamanho opcionais), são
+% \Zer e \Zerup, no fol-LaTeX.sty.
+\newcommand{\zer}[2][0]{\textcolor{red}{\cancelto{\scriptstyle #1}{\textcolor{black}{#2}}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%     CÁLCULO VETORIAL    %%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Vetores Canônicos
+\newcommand{\ci}{\boldsymbol{\stackrel{\rightarrow}{i}}}
+\newcommand{\cj}{\boldsymbol{\stackrel{\rightarrow}{j}}}
+\newcommand{\ck}{\boldsymbol{\stackrel{\rightarrow}{k}}}
+
+\newcommand{\bbi}{\boldsymbol{\:i}}
+\newcommand{\bbj}{\boldsymbol{\:j}}
+\newcommand{\bbk}{\boldsymbol{\:k}}
+
+
+% Vetor por extenso. Ex.: \lv{1, 2, 3}
+\newcommand{\lv}[1]{\left\langle #1 \right\rangle}
+
+\newcommand{\vt}[1]{\stackrel{\rightarrow}{#1}}						% Vetor
+\newcommand{\Vt}[1]{\stackrel{\longrightarrow}{#1}}					% Vetor com seta maior, para segmentos.
+\newcommand{\rt}[2][r]{\vt{#1}\!\!\!_{(#2)}}				% Função vetorial. Ex.: \rt{t} = r(t), \rt[F]{t} = F(t)
+\newcommand{\esc}[2]{\vt{#1}\cdot\vt{#2}}							% Produto Interno ou Escalar
+\newcommand{\vet}[2]{\,\vt{#1} \!\!\times\! \vt{#2}}				% Produto Vetorial
+\newcommand{\abs}[1]{\left\lvert#1\right\rvert}						% Módulo do vetor
+\newcommand{\curl}[1]{\nabla \times \vt{#1}}						% Rotacional
+\newcommand{\dr}{\!\cdot \, d \! \stackrel{\rightarrow}{r}\,}		% Diferencial Vetorial de linha dr
+\newcommand{\dvt}[1]{\, \cdot \, \stackrel{}{d} \stackrel{\rightarrow}{#1}}	% Diferencial Vetorial personalizável
+\newcommand{\dS}{\cdot\stackrel{}{d} \stackrel{\rightarrow}{S}\,}	% Diferencial Vetorial de superfície dS
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%              Ambientes      %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Bloco de equações com Chave à esquerda
+% Deve ser chamado dentro do modo matemático
+% Opção padrão: até 9 colunas alinhadas à esquerda
+\newenvironment{ea}[1][lllllllll]{\left\{\begin{array}{#1}}{\end{array}\right.}
+
+\newcommand{\Det}[1]{\left|\begin{array}{cccccccc} #1 \end{array}\right|}
+\newcommand{\Mat}[1]{\left(\begin{array}{cccccccc} #1 \end{array}\right)}
+\newcommand{\Sis}[1]{\left\{\begin{array}{rrrrrrr} #1 \end{array}\right.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+</script>
+</head>
+<body>
+<main class="apostila" data-versao="1p1amu3rh5i">
+
+<section class="pagina">
+  <h1 class="fragment" data-junto="j1">Transformada de Laplace</h1>
+  <h2 class="fragment" data-junto="j1">6.6 - Convolução</h2>
+  <p class="fragment" data-junto="j2">A convolução é uma operação matemática entre duas funções \(f\) e \(g\) que produz uma terceira função \(f*g\), definida como a integral do produto das duas funções após uma delas ser refletida em relação ao eixo \(y\) e deslocada:</p>
+  <div class="eq fragment" data-junto="j2">\[ (f*g)(t) = \int_0^t f(x)\,g(t-x)\,dx. \]</div>
+  <p class="fragment">Ela é importante em Análise de Sinais e Equações Diferenciais, mas também nas mais diversas áreas, como Estatística, Processamento de Imagem, Acústica, Espectroscopia...<sup class="ref-nota" data-nota="nr-1">1</sup></p>
+  <p class="fragment" data-junto="j3">A convolução é um operador linear, associativo e comutativo, ou seja,</p>
+  <div class="eq fragment" data-junto="j3">\[ \begin{array}{ll} \mt{Linear:} & (af_1 + bf_2)*g = a(f_1*g) + b(f_2*g), \\[4pt] \mt{Associativo:} & f*(g*h) = (f*g)*h, \\[4pt] \mt{Comutativo:} & f*g = g*f. \end{array} \]</div>
+  <p class="fragment" data-junto="j4">Mas sua mais importante propriedade para EDOs é seu relacionamento com a transformada de Laplace.</p>
+  <div class="linha-objeto fragment" data-junto="j4"><div class="ambiente" data-tipo="teorema" id="teo:c4v8n" data-num="1"><p class="sem-recuo"><span class="rotulo amb-titulo">Teorema 1:</span>&nbsp;Se \(F = \L\{f\}\) e \(G = \L\{g\}\), então</p><div class="eq">\[ F_{(s)}\cdot G_{(s)} = \L\{f_{(t)}*g_{(t)}\}. \]</div></div></div>
+  <p class="fragment">Ou seja, o produto das transformadas de duas funções é a transformada de Laplace da convolução das funções originais. É a Regra do Produto para transformadas de Laplace.</p>
+  <p class="fragment" data-junto="j5">Mas veja que a convolução não tem todas as propriedades de um produto. Por exemplo, \(f*1 \neq f\), pois, se \(f(t) = \cos t\),</p>
+  <div class="eq fragment" data-junto="j5">\[ (f*1)(t) = \int_0^t \cos(x)\cdot 1\,dx = \sen x\,\Big|_0^t = \sen t. \]</div>
+  <div class="notas-rodape"><p class="nota-rodape" id="nr-1" data-n="1"><a href="https://en.wikipedia.org/wiki/Convolution">https://en.wikipedia.org/wiki/Convolution</a></p></div>
+  <div class="rodape">1</div>
+</section>
+
+<section class="pagina">
+  <p class="fragment" data-junto="j6">Para falar das aplicações da convolução, vamos antes analisar melhor o relacionamento da transformada de Laplace com as EDOs.</p>
+  <p class="fragment" data-junto="j6">Considere o problema de valor inicial genérico</p>
+  <div class="eq fragment" data-junto="j6"><span class="marca" data-marca="bx1" data-tipo="caixa" data-cor="azul"></span>\[ \mk{bx1}{ay'' + by' + cy = g(t), \mt{ onde } y(0) = y_0 \mt{ e } y'(0) = y'_0.} \]</div>
+  <p class="fragment" data-junto="j7">Calculando a transformada de Laplace da equação, temos</p>
+  <div class="eq fragment" data-junto="j7">\[ a[s^2Y - sy(0) - y'(0)] + b[sY - y(0)] + cY = \L\{g\}, \]</div>
+  <div class="eq fragment" data-junto="j8">\[ Y[as^2 + bs + c] = [(as + b)y_0 + ay'_0] + G, \]</div>
+  <p class="sem-recuo fragment" data-junto="j8">onde \(Y = \L\{y\}\) e \(G = \L\{g\}\). Fazendo <span class="fragment">\(H_{(s)} = (as^2 + bs + c)^{-1}\), o inverso do polinômio característico, e \(K(s) = (as + b)y_0 + ay'_0\), temos que</span></p>
+  <div class="eq fragment"><span class="marca" data-marca="bx2" data-tipo="caixa" data-cor="azul"></span>\[ \mk{bx2}{Y = HK + HG.} \]</div>
+  <p class="fragment" data-junto="j9">Note que, se \(g(t) = 0\), então \(G = 0\) e \(y = \L^{-1}\{HK\}\) é a solução do problema, agora, homogêneo</p>
+  <div class="eq fragment" data-junto="j9"><span class="marca" data-marca="bx3" data-tipo="caixa" data-cor="azul"></span>\[ \mk{bx3}{ay'' + by' + cy = 0, \mt{ onde } y(0) = y_0 \mt{ e } y'(0) = y'_0.} \]</div>
+  <p class="fragment" data-junto="j10">Analogamente, \(y = \L^{-1}\{HG\}\) é a solução de</p>
+  <div class="eq fragment" data-junto="j10"><span class="marca" data-marca="bx4" data-tipo="caixa" data-cor="azul"></span>\[ \mk{bx4}{ay'' + by' + cy = g(t), \mt{ onde } y(0) = 0 \mt{ e } y'(0) = 0,} \]</div>
+  <p class="sem-recuo fragment" data-junto="j10">que torna \(K(s) = 0\) e, consequentemente, \(HK = 0\).</p>
+  <p class="fragment">Note que, para uma EDO de coeficientes constantes, \(HK\) sempre será uma função quociente (divisão de polinômios), logo, \(\L^{-1}\{HK\}\) sempre poderá ser obtido através da tabela de transformadas e frações parciais.</p>
+  <div class="rodape">2</div>
+</section>
+
+<section class="pagina">
+  <p class="fragment" data-junto="j11">Segue que</p>
+  <div class="eq fragment" data-junto="j11"><span class="marca" data-marca="bx5" data-tipo="caixa" data-cor="azul"></span>\[ \mk{bx5}{\L^{-1}\{H\cdot G\} = h*g,} \]</div>
+  <p class="sem-recuo fragment" data-junto="j11">onde \(g(t)\) é conhecida e \(h = \L^{-1}\{H\}\), que sempre pode ser determinado.</p>
+  <p class="fragment"><span class="marca" data-marca="h1" data-tipo="destaque" data-cor="laranja"></span>A função \(H\) é conhecida como <span data-mk="h1">função de transferência</span> e depende apenas das propriedades do sistema em questão, ou seja, \(H(s)\) fica inteiramente determinada pelos coeficientes \(a\), \(b\) e \(c\). Por outro lado, \(G(s)\) depende exclusivamente da força externa \(g(t)\) aplicada ao sistema.</p>
+  <p class="fragment" data-junto="j12">Se \(g(t) = \delta(t)\), o Delta de Dirac (ou seja, \(G = 1\)), então a solução de</p>
+  <div class="eq fragment" data-junto="j12"><span class="marca" data-marca="bx6" data-tipo="caixa" data-cor="azul"></span>\[ \mk{bx6}{ay'' + by' + cy = \delta(t), \mt{ onde } y(0) = 0 \mt{ e } y'(0) = 0} \]</div>
+  <p class="sem-recuo fragment" data-junto="j13">é dada por</p>
+  <div class="eq fragment" data-junto="j13">\[ Y = H\cdot G = H\cdot 1 = H \Imp y = h(t). \]</div>
+  <p class="fragment" data-junto="j14"><span class="marca" data-marca="h2" data-tipo="destaque" data-cor="laranja"></span>Logo, \(h(t)\) é a resposta do sistema a um impulso unitário aplicado em \(t = 0\), e é natural chamar \(h(t)\) de <span data-mk="h2">resposta ao impulso</span> do sistema.</p>
+  <p class="fragment" data-junto="j14"><span class="marca" data-marca="h3" data-tipo="destaque" data-cor="laranja"></span><span data-mk="h3">\(\L^{-1}\{H\cdot G\}\) é a convolução da resposta ao impulso com a força externa.</span></p>
+  <p class="fragment">Deste modo, sempre podemos escrever a solução da EDO em função de uma integral de convolução. Isso pode ser usado nas situações em que \(G(s)\) for difícil de ser obtido, ou mesmo impossível. Pois, mesmo se a integral de convolução for difícil (ou impossível) de ser obtida, na pior das hipóteses, ela ainda poderá ser aproximada, por uma série ou outra técnica de integração numérica.</p>
+  <p class="fragment">Mesmo que \(G(s)\) possa ser facilmente obtida, não significa que \(HG\) possa ser invertida utilizando a tabela. Então, resolver a convolução talvez possa ser a melhor saída. Posto que \(g(t)\) é conhecida e \(h(t)\), a resposta ao impulso, sempre pode ser encontrada.</p>
+  <div class="rodape">3</div>
+</section>
+
+<section class="pagina">
+  <div class="linha-objeto fragment"><div class="ambiente" data-tipo="exemplo" id="ex:p5w2t" data-num="1"><p class="sem-recuo"><span class="rotulo amb-titulo">Exemplo 1:</span>&nbsp;Encontre a solução do problema de valor inicial</p><div class="eq">\[ y'' + 4y = g(t), \mt{ com } y(0) = 3 \mt{ e } y'(0) = -1. \]</div></div></div>
+  <p class="sem-recuo fragment" data-junto="j15"><span class="rotulo"><b>Resolução:</b></span> <span class="cor-azul">Neste caso, o polinômio característico é </span><span class="eq-cor cor-azul">\(s^2 + 4\)</span><span class="cor-azul">, logo, a função de transferência será</span></p>
+  <div class="eq fragment" data-junto="j15"><span class="eq-cor cor-azul">\[ H = (s^2 + 4)^{-1}. \]</span></div>
+  <p class="sem-recuo fragment" data-junto="j16"><span class="cor-azul">E as condições iniciais nos fornecem</span></p>
+  <div class="eq alinha-centro fragment" data-junto="j16"><span class="eq-cor cor-azul">\(\displaystyle K = (\mk{k1}{a}s + \mk{k2}{b})\mk{k3}{y_0} + \mk{k4}{a}\mk{k5}{y'_0}\)</span><span class="fragment"><span class="marca" data-marca="k1" data-tipo="cancela-baixo" data-cor="vermelho" data-texto="1"></span><span class="marca" data-marca="k2" data-tipo="cancela-baixo" data-cor="vermelho" data-texto="0"></span><span class="marca" data-marca="k3" data-tipo="cancela-baixo" data-cor="vermelho" data-texto="3"></span><span class="marca" data-marca="k4" data-tipo="cancela-baixo" data-cor="vermelho" data-texto="1"></span><span class="marca" data-marca="k5" data-tipo="cancela-baixo" data-cor="vermelho" data-texto="$-1$"></span></span><span class="fragment"><span class="eq-cor cor-azul">\(\displaystyle {}= 3s - 1.\)</span></span></div>
+  <p class="sem-recuo fragment" data-junto="j17"><span class="cor-azul">Assim,</span></p>
+  <div class="eq fragment" data-junto="j17"><span class="eq-cor cor-azul">\[ Y = HK + HG \]</span></div>
+  <div class="eq fragment"><span class="eq-cor cor-azul">\[ Y(s) = \frac{3s - 1}{s^2 + 4} + \frac{G(s)}{s^2 + 4} \]</span></div>
+  <div class="eq fragment"><span class="eq-cor cor-azul">\[ Y(s) = 3\,\frac{s}{s^2 + 4} - \frac{1}{2}\,\frac{2}{s^2 + 4} + \frac{1}{2}\,\frac{2}{s^2 + 4}\,G(s) \]</span></div>
+  <div class="eq fragment" data-junto="j18"><span class="eq-cor cor-azul">\[ y = 3\cos 2t - \tfrac{1}{2}\sen 2t + \tfrac{1}{2}\int_0^t \sen(2x)\,g(t - x)\,dx, \]</span></div>
+  <p class="sem-recuo fragment" data-junto="j18"><span class="cor-azul">qualquer que seja a função </span><span class="eq-cor cor-azul">\(g(t)\)</span><span class="cor-azul">.</span><span class="fragment fim-exemplo">◼</span></p>
+  <p class="fragment">Contextualizando, o exemplo acima representa um circuito, um indutor e um capacitor ligados em série com uma fonte. Supondo a resistência desprezível, <span class="fragment" data-junto="j19">onde o indutor tem indutância constante \(L = 1\text{ H}\), e o capacitor tem capacitância constante \(C = 0{,}25\text{ F}\), se a fonte tem tensão \(E(t)\) e \(q(t)\) é a carga no capacitor, então a corrente é \(i(t) = q'(t)\), e a lei das malhas de Kirchhoff nos diz que</span></p>
+  <div class="duas-colunas">
+    <div class="eq fragment" data-junto="j19">\[ L\,\frac{di}{dt} + \frac{q}{C} = E(t) \]</div>
+    <div class="eq fragment" data-junto="j19">\[ \Rightarrow \quad q'' + 4q = E(t). \]</div>
+    <p class="alinha-centro fragment" data-junto="j19"><img src="data:image/png;base64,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" alt="" style="width: 90%;"></p>
+  </div>
+  <div class="rodape">4</div>
+</section>
+
+<section class="pagina">
+  <p class="fragment" data-junto="j20">No problema de valor inicial (PVI) do exemplo, tínhamos</p>
+  <div class="eq fragment" data-junto="j20">\[ y'' + 4y = g(t), \mt{ com } y(0) = 3 \mt{ e } y'(0) = -1. \]</div>
+  <p class="sem-recuo fragment" data-junto="j20">Se \(y(t) = q(t)\) (mC) é a carga no capacitor, e \(g(t) = E(t)\) (mV) é a tensão da fonte, então \(y(0) = 3\) significa que o capacitor começa carregado com 3 mC, e \(y'(0) = -1\) significa que, no instante inicial, já circula uma corrente de 1 mA, no sentido que descarrega o capacitor.</p>
+  <p class="fragment">Ou seja, a solução do PVI é a carga \(y(t)\) no capacitor, escrita em função da tensão na fonte \(g(t)\).</p>
+  <div class="rodape">5</div>
+</section>
+
+</main>
+</body></html>
